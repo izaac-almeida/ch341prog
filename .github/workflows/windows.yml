@@ -1,0 +1,89 @@
+# Workflow ativo do GitHub Actions (build Windows x64).
+
+name: Build Windows x64
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar MSYS2 (UCRT64)
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            mingw-w64-ucrt-x86_64-python
+            mingw-w64-ucrt-x86_64-python-gobject
+            mingw-w64-ucrt-x86_64-python-cairo
+            mingw-w64-ucrt-x86_64-gtk4
+            mingw-w64-ucrt-x86_64-python-pip
+            mingw-w64-ucrt-x86_64-adwaita-icon-theme
+            mingw-w64-ucrt-x86_64-hicolor-icon-theme
+            mingw-w64-ucrt-x86_64-librsvg
+
+      - name: Rodar testes unitários (sem hardware)
+        run: |
+          python -m unittest discover -s tests -v
+
+      - name: Gerar bundle onedir (GUI + CLI)
+        run: |
+          bash packaging/windows/build-msys2.sh
+
+      - name: Teste de fumaça dos executáveis gerados
+        run: |
+          set -euo pipefail
+          ./dist/ch341prog/ch341prog.exe --version
+          # Captura a saída completa antes do head para evitar falha por SIGPIPE com pipefail.
+          chips="$(./dist/ch341prog/ch341prog.exe -L)"
+          test -n "$chips"
+          printf '%s\n' "$chips" | head -n 20
+          ./dist/ch341prog/flashrom.exe --version
+
+      - name: Empacotar ZIP portátil
+        shell: pwsh
+        run: |
+          $zipPath = "dist/ch341prog-windows-x64.zip"
+          if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
+          Compress-Archive -Path "dist/ch341prog/*" -DestinationPath $zipPath
+
+      - name: Gerar instalador Inno Setup 6 (opcional, se ISCC disponível)
+        shell: pwsh
+        run: |
+          $iscc = Get-Command iscc -ErrorAction SilentlyContinue
+          if (-not $iscc) {
+            $defaultPath = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+            if (Test-Path $defaultPath) { $iscc = $defaultPath }
+          }
+          if ($iscc) {
+            & $iscc "packaging\windows\installer.iss"
+          } else {
+            Write-Warning "ISCC.exe (Inno Setup 6) não encontrado; pulando instalador."
+          }
+
+      - name: Publicar artifact ZIP portátil
+        uses: actions/upload-artifact@v4
+        with:
+          name: ch341prog-windows-x64-zip
+          path: dist/ch341prog-windows-x64.zip
+          if-no-files-found: error
+
+      - name: Publicar artifact do instalador (quando gerado)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ch341prog-windows-x64-installer
+          path: dist/ch341prog-*-setup-x64.exe
+          if-no-files-found: ignore

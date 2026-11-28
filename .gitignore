@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+# saídas de build (PyInstaller / Inno Setup)
+/build/
+/dist/
+# dumps de chip não entram no repositório
+*.bin
+!tests/**/*.bin
+
+# banco do NeoProgrammer: sem licença declarada, não redistribuir (ver THIRD_PARTY.md)
+ch341prog/data/neo_import.xml

@@ -1,0 +1,2 @@
+# CH341A em modo programador (EPP/I2C/SPI): acesso sem root para o usuário logado
+SUBSYSTEM=="usb", ATTRS{idVendor}=="1a86", ATTRS{idProduct}=="5512", MODE="0660", TAG+="uaccess"

@@ -1,0 +1,7373 @@
+[
+{
+"vendor": "AMIC",
+"name": "A25L010",
+"id": "373011",
+"size": 131072,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "AMIC",
+"name": "A25L016",
+"id": "373015",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "AMIC",
+"name": "A25L020",
+"id": "373012",
+"size": 262144,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "AMIC",
+"name": "A25L032",
+"id": "373016",
+"size": 4194304,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "AMIC",
+"name": "A25L040",
+"id": "373013",
+"size": 524288,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "AMIC",
+"name": "A25L05PT",
+"id": "7F372020",
+"size": 65536,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "AMIC",
+"name": "A25L05PU",
+"id": "7F372010",
+"size": 65536,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "AMIC",
+"name": "A25L080",
+"id": "373014",
+"size": 1048576,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "AMIC",
+"name": "A25L10PT",
+"id": "7F372021",
+"size": 131072,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "AMIC",
+"name": "A25L10PU",
+"id": "7F372011",
+"size": 131072,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "AMIC",
+"name": "A25L16PT",
+"id": "7F372025",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "AMIC",
+"name": "A25L16PU",
+"id": "7F372015",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "AMIC",
+"name": "A25L20PT",
+"id": "7F372022",
+"size": 262144,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "AMIC",
+"name": "A25L20PU",
+"id": "7F372012",
+"size": 262144,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "AMIC",
+"name": "A25L40PT",
+"id": "7F372013",
+"size": 524288,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "AMIC",
+"name": "A25L40PU",
+"id": "7F372013",
+"size": 524288,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "AMIC",
+"name": "A25L512",
+"id": "373010",
+"size": 65536,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "AMIC",
+"name": "A25L80P",
+"id": "7F372014",
+"size": 1048576,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "AMIC",
+"name": "A25LQ032/A25LQ32A",
+"id": "374016",
+"size": 4194304,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "AMIC",
+"name": "A25LQ16",
+"id": "374015",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "AMIC",
+"name": "A25LQ64",
+"id": "374017",
+"size": 8388608,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Atmel",
+"name": "AT25DF011",
+"id": "1F4200",
+"size": 131072,
+"page": 256,
+"vmin": 1650,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Atmel",
+"name": "AT25DF021",
+"id": "1F4300",
+"size": 262144,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Atmel",
+"name": "AT25DF021A",
+"id": "1F4301",
+"size": 262144,
+"page": 256,
+"vmin": 1650,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Atmel",
+"name": "AT25DF041A",
+"id": "1F4401",
+"size": 524288,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Atmel",
+"name": "AT25DF081",
+"id": "1F4502",
+"size": 1048576,
+"page": 256,
+"vmin": 1600,
+"vmax": 2000,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Atmel",
+"name": "AT25DF081A",
+"id": "1F4501",
+"size": 1048576,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Atmel",
+"name": "AT25DF161",
+"id": "1F4602",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Atmel",
+"name": "AT25DF321",
+"id": "1F4700",
+"size": 4194304,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Atmel",
+"name": "AT25DF321A",
+"id": "1F4701",
+"size": 4194304,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Atmel",
+"name": "AT25DF641(A)",
+"id": "1F4800",
+"size": 8388608,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Atmel",
+"name": "AT25DL081",
+"id": "1F4502",
+"size": 1048576,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Atmel",
+"name": "AT25DL161",
+"id": "1F4603",
+"size": 2097152,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Atmel",
+"name": "AT25DQ161",
+"id": "1F8600",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Atmel",
+"name": "AT25F512B",
+"id": "1F6500",
+"size": 65536,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"62",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Atmel",
+"name": "AT25FS010",
+"id": "1F6601",
+"size": 131072,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Atmel",
+"name": "AT25FS040",
+"id": "1F6604",
+"size": 524288,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Atmel",
+"name": "AT25SF041",
+"id": "1F8401",
+"size": 524288,
+"page": 256,
+"vmin": 2500,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Atmel",
+"name": "AT25SF081",
+"id": "1F8501",
+"size": 1048576,
+"page": 256,
+"vmin": 2300,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Atmel",
+"name": "AT25SF128A",
+"id": "1F8901",
+"size": 16777216,
+"page": 256,
+"vmin": 1700,
+"vmax": 2000,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Atmel",
+"name": "AT25SF161",
+"id": "1F8601",
+"size": 2097152,
+"page": 256,
+"vmin": 2500,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Atmel",
+"name": "AT25SF321",
+"id": "1F8701",
+"size": 4194304,
+"page": 256,
+"vmin": 2500,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Atmel",
+"name": "AT25SL128A",
+"id": "1F4218",
+"size": 16777216,
+"page": 256,
+"vmin": 1700,
+"vmax": 2000,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Atmel",
+"name": "AT26DF041",
+"id": "1F4400",
+"size": 524288,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"50",
+"81"
+],
+"4ba": false
+},
+{
+"vendor": "Atmel",
+"name": "AT26DF081A",
+"id": "1F4501",
+"size": 1048576,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Atmel",
+"name": "AT26DF161",
+"id": "1F4600",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Atmel",
+"name": "AT26DF161A",
+"id": "1F4601",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Atmel",
+"name": "AT45CS1282",
+"id": "1F2920",
+"size": 17301504,
+"page": 1056,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [],
+"4ba": false
+},
+{
+"vendor": "Atmel",
+"name": "AT45DB321C",
+"id": "1F2700",
+"size": 4325376,
+"page": 528,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [],
+"4ba": false
+},
+{
+"vendor": "Boya/BoHong Microelectronics",
+"name": "BY25D20",
+"id": "684012",
+"size": 262144,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Boya/BoHong Microelectronics",
+"name": "BY25D40",
+"id": "684013",
+"size": 524288,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Boya/BoHong Microelectronics",
+"name": "B.25D16A",
+"id": "684015",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Boya/BoHong Microelectronics",
+"name": "B.25D80A",
+"id": "684014",
+"size": 1048576,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Boya/BoHong Microelectronics",
+"name": "B.25Q64AS",
+"id": "684017",
+"size": 8388608,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Boya/BoHong Microelectronics",
+"name": "B.25Q128AS",
+"id": "684018",
+"size": 16777216,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25B05",
+"id": "1C2010",
+"size": 65536,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25B05T",
+"id": "1C2010",
+"size": 65536,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25B10",
+"id": "1C2011",
+"size": 131072,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25B10T",
+"id": "1C2011",
+"size": 131072,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25B16",
+"id": "1C2015",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25B16T",
+"id": "1C2015",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25B20",
+"id": "1C2012",
+"size": 262144,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25B20T",
+"id": "1C2012",
+"size": 262144,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25B32",
+"id": "1C2016",
+"size": 4194304,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25B32T",
+"id": "1C2016",
+"size": 4194304,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25B40",
+"id": "1C2013",
+"size": 524288,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25B40T",
+"id": "1C2013",
+"size": 524288,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25B64",
+"id": "1C2017",
+"size": 8388608,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25B64T",
+"id": "1C2017",
+"size": 8388608,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25B80",
+"id": "1C2014",
+"size": 1048576,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25B80T",
+"id": "1C2014",
+"size": 1048576,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25F05",
+"id": "1C3110",
+"size": 65536,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25F10",
+"id": "1C3111",
+"size": 131072,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25F16",
+"id": "1C3115",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25F20",
+"id": "1C3112",
+"size": 262144,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25F32",
+"id": "1C3116",
+"size": 4194304,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25F40",
+"id": "1C3113",
+"size": 524288,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25F64",
+"id": "1C3117",
+"size": 8388608,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25F80",
+"id": "1C3114",
+"size": 1048576,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25P05",
+"id": "1C2010",
+"size": 65536,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25P10",
+"id": "1C2011",
+"size": 131072,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25P16",
+"id": "1C2015",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25P20",
+"id": "1C2012",
+"size": 262144,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25P32",
+"id": "1C2016",
+"size": 4194304,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25P40",
+"id": "1C2013",
+"size": 524288,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25P64",
+"id": "1C2017",
+"size": 8388608,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25P80",
+"id": "1C2014",
+"size": 1048576,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25Q128",
+"id": "1C3018",
+"size": 16777216,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25Q16",
+"id": "1C3015",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25Q32(A/B)",
+"id": "1C3016",
+"size": 4194304,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25Q40",
+"id": "1C3013",
+"size": 524288,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25Q64",
+"id": "1C3017",
+"size": 8388608,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25Q80(A)",
+"id": "1C3014",
+"size": 1048576,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25QH128",
+"id": "1C7018",
+"size": 16777216,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25QH16",
+"id": "1C7015",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25QH32",
+"id": "1C7016",
+"size": 4194304,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25QH32B",
+"id": "1C7016",
+"size": 4194304,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25QH64",
+"id": "1C7017",
+"size": 8388608,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25QH64A",
+"id": "1C7017",
+"size": 8388608,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25QX128A",
+"id": "1C7118",
+"size": 16777216,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25S10",
+"id": "1C3811",
+"size": 131072,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25S16",
+"id": "1C3815",
+"size": 2097152,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25S20",
+"id": "1C3812",
+"size": 262144,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25S32",
+"id": "1C3816",
+"size": 4194304,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25S40",
+"id": "1C3813",
+"size": 524288,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25S64",
+"id": "1C3817",
+"size": 8388608,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Eon",
+"name": "EN25S80",
+"id": "1C3814",
+"size": 1048576,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "ESI",
+"name": "ES25P16",
+"id": "4A2015",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "ESI",
+"name": "ES25P40",
+"id": "4A2013",
+"size": 524288,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "ESI",
+"name": "ES25P80",
+"id": "4A2014",
+"size": 1048576,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "ESMT",
+"name": "F25L008A",
+"id": "8C2014",
+"size": 1048576,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "ESMT",
+"name": "F25L32PA",
+"id": "8C2016",
+"size": 4194304,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Fudan",
+"name": "FM25W128",
+"id": "A12818",
+"size": 16777216,
+"page": 256,
+"vmin": 1650,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Fudan",
+"name": "FM25F005",
+"id": "A13110",
+"size": 65536,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Fudan",
+"name": "FM25F01",
+"id": "A13111",
+"size": 131072,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Fudan",
+"name": "FM25F02(A)",
+"id": "A13112",
+"size": 262144,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Fudan",
+"name": "FM25F04(A)",
+"id": "A13113",
+"size": 524288,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Fudan",
+"name": "FM25Q04",
+"id": "A14013",
+"size": 524288,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Fudan",
+"name": "FM25Q08",
+"id": "A14014",
+"size": 1048576,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Fudan",
+"name": "FM25Q16",
+"id": "A14015",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Fudan",
+"name": "FM25Q32",
+"id": "A14016",
+"size": 4194304,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Fudan",
+"name": "FM25Q64",
+"id": "A14017",
+"size": 8388608,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Fudan",
+"name": "FM25Q128",
+"id": "A14018",
+"size": 16777216,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "GigaDevice",
+"name": "GD25B128B/GD25Q128B",
+"id": "C84018",
+"size": 16777216,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "GigaDevice",
+"name": "GD25LF128E",
+"id": "C86318",
+"size": 16777216,
+"page": 256,
+"vmin": 1695,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "GigaDevice",
+"name": "GD25LF256F",
+"id": "C86319",
+"size": 33554432,
+"page": 256,
+"vmin": 1650,
+"vmax": 2000,
+"erase": [
+"20",
+"21",
+"52",
+"5C",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "GigaDevice",
+"name": "GD25LF512MF",
+"id": "C8631A",
+"size": 67108864,
+"page": 256,
+"vmin": 1695,
+"vmax": 1950,
+"erase": [
+"20",
+"21",
+"52",
+"5C",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "GigaDevice",
+"name": "GD25LQ128E/GD25LB128E/GD25LR128E/GD25LQ128D/GD25LQ128C",
+"id": "C86018",
+"size": 16777216,
+"page": 256,
+"vmin": 1695,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "GigaDevice",
+"name": "GD25LQ255E",
+"id": "C86019",
+"size": 33554432,
+"page": 256,
+"vmin": 1650,
+"vmax": 2000,
+"erase": [
+"20",
+"21",
+"52",
+"5C",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "GigaDevice",
+"name": "GD25LQ16",
+"id": "C86015",
+"size": 2097152,
+"page": 256,
+"vmin": 1695,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "GigaDevice",
+"name": "GD25LQ32",
+"id": "C86016",
+"size": 4194304,
+"page": 256,
+"vmin": 1695,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "GigaDevice",
+"name": "GD25LQ40",
+"id": "C86013",
+"size": 524288,
+"page": 256,
+"vmin": 1695,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "GigaDevice",
+"name": "GD25LQ64(B)",
+"id": "C86017",
+"size": 8388608,
+"page": 256,
+"vmin": 1695,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "GigaDevice",
+"name": "GD25LQ80",
+"id": "C86014",
+"size": 1048576,
+"page": 256,
+"vmin": 1695,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "GigaDevice",
+"name": "GD25LB256E/GD25LR256E",
+"id": "C86719",
+"size": 33554432,
+"page": 256,
+"vmin": 1650,
+"vmax": 2000,
+"erase": [
+"20",
+"21",
+"52",
+"5C",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "GigaDevice",
+"name": "GD25LB256F/GD25LR256F",
+"id": "C86019",
+"size": 33554432,
+"page": 256,
+"vmin": 1650,
+"vmax": 2000,
+"erase": [
+"20",
+"21",
+"52",
+"5C",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "GigaDevice",
+"name": "GD25LB512MF/GD25LR512MF",
+"id": "C8601A",
+"size": 67108864,
+"page": 256,
+"vmin": 1695,
+"vmax": 1950,
+"erase": [
+"20",
+"21",
+"52",
+"5C",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "GigaDevice",
+"name": "GD25LB512ME/GD25LR512ME",
+"id": "C8671A",
+"size": 67108864,
+"page": 256,
+"vmin": 1650,
+"vmax": 2000,
+"erase": [
+"20",
+"21",
+"52",
+"5C",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "GigaDevice",
+"name": "GD25Q10",
+"id": "C84011",
+"size": 131072,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "GigaDevice",
+"name": "GD25Q128E/GD25B128E/GD25R128E/GD25Q127C",
+"id": "C84018",
+"size": 16777216,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "GigaDevice",
+"name": "GD25Q128C",
+"id": "C84018",
+"size": 16777216,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "GigaDevice",
+"name": "GD25Q16(B)",
+"id": "C84015",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "GigaDevice",
+"name": "GD25Q20(B)",
+"id": "C84012",
+"size": 262144,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "GigaDevice",
+"name": "GD25Q256E/GD25B256E/GD25R256E/GD25Q256D",
+"id": "C84019",
+"size": 33554432,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"21",
+"52",
+"5C",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "GigaDevice",
+"name": "GD25B512MF/GD25R512MF",
+"id": "C8401A",
+"size": 67108864,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"21",
+"52",
+"5C",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "GigaDevice",
+"name": "GD25Q32(B)",
+"id": "C84016",
+"size": 4194304,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "GigaDevice",
+"name": "GD25Q40(B)",
+"id": "C84013",
+"size": 524288,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "GigaDevice",
+"name": "GD25Q512",
+"id": "C84010",
+"size": 65536,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7"
+],
+"4ba": false
+},
+{
+"vendor": "GigaDevice",
+"name": "GD25Q64(B)",
+"id": "C84017",
+"size": 8388608,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "GigaDevice",
+"name": "GD25Q80(B)",
+"id": "C84014",
+"size": 1048576,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "GigaDevice",
+"name": "GD25T80",
+"id": "C83114",
+"size": 1048576,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "GigaDevice",
+"name": "GD25VQ16C",
+"id": "C84215",
+"size": 2097152,
+"page": 256,
+"vmin": 2300,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "GigaDevice",
+"name": "GD25VQ21B",
+"id": "C84212",
+"size": 262144,
+"page": 256,
+"vmin": 2300,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "GigaDevice",
+"name": "GD25VQ40C",
+"id": "C84213",
+"size": 524288,
+"page": 256,
+"vmin": 2300,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "GigaDevice",
+"name": "GD25VQ41B",
+"id": "C84213",
+"size": 524288,
+"page": 256,
+"vmin": 2300,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "GigaDevice",
+"name": "GD25VQ80C",
+"id": "C84214",
+"size": 1048576,
+"page": 256,
+"vmin": 2300,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "GigaDevice",
+"name": "GD25F64F",
+"id": "C84317",
+"size": 8388608,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "GigaDevice",
+"name": "GD25F128F",
+"id": "C84318",
+"size": 16777216,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "GigaDevice",
+"name": "GD25F256F",
+"id": "C84319",
+"size": 33554432,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"21",
+"52",
+"5C",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "GigaDevice",
+"name": "GD25WQ80E",
+"id": "C86514",
+"size": 1048576,
+"page": 256,
+"vmin": 1650,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Intel",
+"name": "25F160S33B8",
+"id": "898911",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Intel",
+"name": "25F160S33T8",
+"id": "898915",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Intel",
+"name": "25F320S33B8",
+"id": "898912",
+"size": 4194304,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Intel",
+"name": "25F320S33T8",
+"id": "898916",
+"size": 4194304,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Intel",
+"name": "25F640S33B8",
+"id": "898913",
+"size": 8388608,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Intel",
+"name": "25F640S33T8",
+"id": "898917",
+"size": 8388608,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "ISSI",
+"name": "IS25LP016",
+"id": "9D6015",
+"size": 2097152,
+"page": 256,
+"vmin": 2300,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "ISSI",
+"name": "IS25LP032",
+"id": "9D6016",
+"size": 4194304,
+"page": 256,
+"vmin": 2300,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "ISSI",
+"name": "IS25LP064",
+"id": "9D6017",
+"size": 8388608,
+"page": 256,
+"vmin": 2300,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "ISSI",
+"name": "IS25LP128",
+"id": "9D6018",
+"size": 16777216,
+"page": 256,
+"vmin": 2300,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "ISSI",
+"name": "IS25LP256",
+"id": "9D6019",
+"size": 33554432,
+"page": 256,
+"vmin": 2300,
+"vmax": 3600,
+"erase": [
+"20",
+"21",
+"52",
+"5C",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "ISSI",
+"name": "IS25LQ016",
+"id": "9D1445",
+"size": 2097152,
+"page": 256,
+"vmin": 2300,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "ISSI",
+"name": "IS25WP016",
+"id": "9D7015",
+"size": 2097152,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "ISSI",
+"name": "IS25LQ032",
+"id": "9D4016",
+"size": 4194304,
+"page": 256,
+"vmin": 2300,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "ISSI",
+"name": "IS25WP020",
+"id": "9D7012",
+"size": 262144,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "ISSI",
+"name": "IS25WP032",
+"id": "9D7016",
+"size": 4194304,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "ISSI",
+"name": "IS25WP040",
+"id": "9D7013",
+"size": 524288,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "ISSI",
+"name": "IS25WP064",
+"id": "9D7017",
+"size": 8388608,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "ISSI",
+"name": "IS25WP080",
+"id": "9D7014",
+"size": 1048576,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "ISSI",
+"name": "IS25WP128",
+"id": "9D7018",
+"size": 16777216,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "ISSI",
+"name": "IS25WP256",
+"id": "9D7019",
+"size": 33554432,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"21",
+"52",
+"5C",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "ISSI",
+"name": "IS25WQ040",
+"id": "9D1253",
+"size": 524288,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25L1005(C)/MX25L1006E",
+"id": "C22011",
+"size": 131072,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25L12805D",
+"id": "C22018",
+"size": 16777216,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25L12833F",
+"id": "C22018",
+"size": 16777216,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25L12835F/MX25L12873F",
+"id": "C22018",
+"size": 16777216,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25L12845E/MX25L12865E",
+"id": "C22018",
+"size": 16777216,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25L12850F",
+"id": "C22018",
+"size": 16777216,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25L1605",
+"id": "C22015",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25V16066",
+"id": "C22015",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25L1605A/MX25L1606E/MX25L1608E",
+"id": "C22015",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25L1605D/MX25L1608D/MX25L1673E",
+"id": "C22015",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25L1635D",
+"id": "C22415",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25L1633E",
+"id": "C22415",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25L1635E/MX25L1636E",
+"id": "C22515",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25L2005(C)/MX25L2006E",
+"id": "C22012",
+"size": 262144,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25L25635F/MX25L25645G",
+"id": "C22019",
+"size": 33554432,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"21",
+"52",
+"5C",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "Macronix",
+"name": "MX25L3205(A)",
+"id": "C22016",
+"size": 4194304,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25L3205D/MX25L3208D",
+"id": "C22016",
+"size": 4194304,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25L3206E/MX25L3208E",
+"id": "C22016",
+"size": 4194304,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25L3273F",
+"id": "C22016",
+"size": 4194304,
+"page": 256,
+"vmin": 2650,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25L3239E",
+"id": "C22536",
+"size": 4194304,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25LM51245G",
+"id": "C2853A",
+"size": 67108864,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"21",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "Macronix",
+"name": "MX25L3235D",
+"id": "C25E16",
+"size": 4194304,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25L3233F/MX25L3273E",
+"id": "C22016",
+"size": 4194304,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25L3255E",
+"id": "C29E16",
+"size": 4194304,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25L4005(A/C)/MX25L4006E",
+"id": "C22013",
+"size": 524288,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25L512(E)/MX25V512(C)",
+"id": "C22010",
+"size": 65536,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25L5121E",
+"id": "C22210",
+"size": 65536,
+"page": 32,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25L6405",
+"id": "C22017",
+"size": 8388608,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25L6405D",
+"id": "C22017",
+"size": 8388608,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25L6406E/MX25L6408E",
+"id": "C22017",
+"size": 8388608,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25L6436E/MX25L6445E/MX25L6465E",
+"id": "C22017",
+"size": 8388608,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25L6473E",
+"id": "C22017",
+"size": 8388608,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25L6473F",
+"id": "C22017",
+"size": 8388608,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25L6495F",
+"id": "C29517",
+"size": 8388608,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25L8005/MX25L8006E/MX25L8008E/MX25V8005",
+"id": "C22014",
+"size": 1048576,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25R512F",
+"id": "C22810",
+"size": 65536,
+"page": 256,
+"vmin": 1650,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25R1035F",
+"id": "C22811",
+"size": 131072,
+"page": 256,
+"vmin": 1650,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25R1635F",
+"id": "C22815",
+"size": 2097152,
+"page": 256,
+"vmin": 1650,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25R2035F",
+"id": "C22812",
+"size": 262144,
+"page": 256,
+"vmin": 1650,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25R3235F",
+"id": "C22816",
+"size": 4194304,
+"page": 256,
+"vmin": 1650,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25R4035F",
+"id": "C22813",
+"size": 524288,
+"page": 256,
+"vmin": 1650,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25R6435F",
+"id": "C22817",
+"size": 8388608,
+"page": 256,
+"vmin": 1650,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25R8035F",
+"id": "C22814",
+"size": 1048576,
+"page": 256,
+"vmin": 1650,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25V4035F",
+"id": "C22313",
+"size": 524288,
+"page": 256,
+"vmin": 2300,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25V8035F",
+"id": "C22314",
+"size": 1048576,
+"page": 256,
+"vmin": 2300,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25V1635F",
+"id": "C22315",
+"size": 2097152,
+"page": 256,
+"vmin": 2300,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25U12835F/MX25U12873F",
+"id": "C22538",
+"size": 16777216,
+"page": 256,
+"vmin": 1650,
+"vmax": 2000,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25U1635E",
+"id": "C22535",
+"size": 2097152,
+"page": 256,
+"vmin": 1650,
+"vmax": 2000,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25U25635F",
+"id": "C22539",
+"size": 33554432,
+"page": 256,
+"vmin": 1650,
+"vmax": 2000,
+"erase": [
+"20",
+"21",
+"52",
+"5C",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "Macronix",
+"name": "MX25U25643G",
+"id": "C22539",
+"size": 33554432,
+"page": 256,
+"vmin": 1650,
+"vmax": 2000,
+"erase": [
+"20",
+"21",
+"52",
+"5C",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "Macronix",
+"name": "MX25U25645G",
+"id": "C22539",
+"size": 33554432,
+"page": 256,
+"vmin": 1700,
+"vmax": 2000,
+"erase": [
+"20",
+"21",
+"52",
+"5C",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "Macronix",
+"name": "MX25U3235E/F",
+"id": "C22536",
+"size": 4194304,
+"page": 256,
+"vmin": 1650,
+"vmax": 2000,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25U51245G",
+"id": "C2253A",
+"size": 67108864,
+"page": 256,
+"vmin": 1650,
+"vmax": 2000,
+"erase": [
+"20",
+"21",
+"52",
+"5C",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "Macronix",
+"name": "MX25U6435E/F",
+"id": "C22537",
+"size": 8388608,
+"page": 256,
+"vmin": 1650,
+"vmax": 2000,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX25U8032E",
+"id": "C22534",
+"size": 1048576,
+"page": 256,
+"vmin": 1650,
+"vmax": 2000,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Macronix",
+"name": "MX66L51235F/MX25L51245G",
+"id": "C2201A",
+"size": 67108864,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"21",
+"52",
+"5C",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "Macronix",
+"name": "MX66L1G45G",
+"id": "C2201B",
+"size": 134217728,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"21",
+"52",
+"5C",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "Macronix",
+"name": "MX66L2G45G",
+"id": "C2201C",
+"size": 268435456,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"21",
+"52",
+"5C",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "Macronix",
+"name": "MX66U1G45G",
+"id": "C2253B",
+"size": 134217728,
+"page": 256,
+"vmin": 1650,
+"vmax": 2000,
+"erase": [
+"20",
+"21",
+"52",
+"5C",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "Macronix",
+"name": "MX66U2G45G",
+"id": "C2253C",
+"size": 268435456,
+"page": 256,
+"vmin": 1650,
+"vmax": 2000,
+"erase": [
+"20",
+"21",
+"52",
+"5C",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "Macronix",
+"name": "MX77L25650F",
+"id": "C27519",
+"size": 33554432,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": true
+},
+{
+"vendor": "Macronix",
+"name": "MX77U25650F",
+"id": "C27539",
+"size": 33554432,
+"page": 256,
+"vmin": 1650,
+"vmax": 2000,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": true
+},
+{
+"vendor": "Macronix",
+"name": "MX77U51250F",
+"id": "C2753A",
+"size": 67108864,
+"page": 256,
+"vmin": 1650,
+"vmax": 2000,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": true
+},
+{
+"vendor": "Micron",
+"name": "MT25QL01G",
+"id": "20BA21",
+"size": 134217728,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"21",
+"52",
+"5C",
+"C4",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "Micron",
+"name": "MT25QU01G",
+"id": "20BB21",
+"size": 134217728,
+"page": 256,
+"vmin": 1700,
+"vmax": 2000,
+"erase": [
+"20",
+"21",
+"52",
+"5C",
+"C4",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "Micron",
+"name": "MT25QL02G",
+"id": "20BA22",
+"size": 268435456,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"21",
+"52",
+"5C",
+"C4",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "Micron",
+"name": "MT25QU02G",
+"id": "20BB22",
+"size": 268435456,
+"page": 256,
+"vmin": 1700,
+"vmax": 2000,
+"erase": [
+"20",
+"21",
+"52",
+"5C",
+"C4",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "Micron",
+"name": "MT25QU128",
+"id": "20BB18",
+"size": 16777216,
+"page": 256,
+"vmin": 1700,
+"vmax": 2000,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": true
+},
+{
+"vendor": "Micron",
+"name": "MT25QL128",
+"id": "20BA18",
+"size": 16777216,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Micron",
+"name": "MT25QL256",
+"id": "20BA19",
+"size": 33554432,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"21",
+"52",
+"5C",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "Micron",
+"name": "MT25QU256",
+"id": "20BB19",
+"size": 33554432,
+"page": 256,
+"vmin": 1700,
+"vmax": 2000,
+"erase": [
+"20",
+"21",
+"52",
+"5C",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "Micron",
+"name": "MT25QL512",
+"id": "20BA20",
+"size": 67108864,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"21",
+"52",
+"5C",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "Micron",
+"name": "MT25QU512",
+"id": "20BB20",
+"size": 67108864,
+"page": 256,
+"vmin": 1700,
+"vmax": 2000,
+"erase": [
+"20",
+"21",
+"52",
+"5C",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "Micron",
+"name": "MT35XU02G",
+"id": "2C5B1C",
+"size": 268435456,
+"page": 256,
+"vmin": 1700,
+"vmax": 2000,
+"erase": [
+"20",
+"21",
+"52",
+"5C",
+"C4",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "Micron/Numonyx/ST",
+"name": "M25P05-A",
+"id": "202010",
+"size": 65536,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Micron/Numonyx/ST",
+"name": "M25P10-A",
+"id": "202011",
+"size": 131072,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Micron/Numonyx/ST",
+"name": "M25P128",
+"id": "202018",
+"size": 16777216,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Micron/Numonyx/ST",
+"name": "M25P16",
+"id": "202015",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Micron/Numonyx/ST",
+"name": "M25P20",
+"id": "202012",
+"size": 262144,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Micron/Numonyx/ST",
+"name": "M25P32",
+"id": "202016",
+"size": 4194304,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Micron/Numonyx/ST",
+"name": "M25P40",
+"id": "202013",
+"size": 524288,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Micron/Numonyx/ST",
+"name": "M25P64",
+"id": "202017",
+"size": 8388608,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Micron/Numonyx/ST",
+"name": "M25P80",
+"id": "202014",
+"size": 1048576,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Micron/Numonyx/ST",
+"name": "M25PE10",
+"id": "208011",
+"size": 131072,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Micron/Numonyx/ST",
+"name": "M25PE16",
+"id": "208015",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Micron/Numonyx/ST",
+"name": "M25PE20",
+"id": "208012",
+"size": 262144,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Micron/Numonyx/ST",
+"name": "M25PE40",
+"id": "208013",
+"size": 524288,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Micron/Numonyx/ST",
+"name": "M25PE80",
+"id": "208014",
+"size": 1048576,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Micron/Numonyx/ST",
+"name": "M25PX16",
+"id": "207115",
+"size": 2097152,
+"page": 256,
+"vmin": 2300,
+"vmax": 3600,
+"erase": [
+"20",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Micron/Numonyx/ST",
+"name": "M25PX32",
+"id": "207116",
+"size": 4194304,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Micron/Numonyx/ST",
+"name": "M25PX64",
+"id": "207117",
+"size": 8388608,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Micron/Numonyx/ST",
+"name": "M25PX80",
+"id": "207114",
+"size": 1048576,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Micron/Numonyx/ST",
+"name": "M45PE10",
+"id": "204011",
+"size": 131072,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"D8",
+"DB"
+],
+"4ba": false
+},
+{
+"vendor": "Micron/Numonyx/ST",
+"name": "M45PE16",
+"id": "204015",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"D8",
+"DB"
+],
+"4ba": false
+},
+{
+"vendor": "Micron/Numonyx/ST",
+"name": "M45PE20",
+"id": "204012",
+"size": 262144,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"D8",
+"DB"
+],
+"4ba": false
+},
+{
+"vendor": "Micron/Numonyx/ST",
+"name": "M45PE40",
+"id": "204013",
+"size": 524288,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"D8",
+"DB"
+],
+"4ba": false
+},
+{
+"vendor": "Micron/Numonyx/ST",
+"name": "M45PE80",
+"id": "204014",
+"size": 1048576,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"D8",
+"DB"
+],
+"4ba": false
+},
+{
+"vendor": "Micron/Numonyx/ST",
+"name": "N25Q00A..1G",
+"id": "20BB21",
+"size": 134217728,
+"page": 256,
+"vmin": 1700,
+"vmax": 2000,
+"erase": [
+"20",
+"21",
+"C4",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "Micron/Numonyx/ST",
+"name": "N25Q00A..3G",
+"id": "20BA21",
+"size": 134217728,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"21",
+"C4",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "Micron/Numonyx/ST",
+"name": "N25Q016",
+"id": "20BB15",
+"size": 2097152,
+"page": 256,
+"vmin": 1700,
+"vmax": 2000,
+"erase": [
+"20",
+"52",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Micron/Numonyx/ST",
+"name": "N25Q032..1E",
+"id": "20BB16",
+"size": 4194304,
+"page": 256,
+"vmin": 1700,
+"vmax": 2000,
+"erase": [
+"20",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Micron/Numonyx/ST",
+"name": "N25Q032..3E",
+"id": "20BA16",
+"size": 4194304,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Micron/Numonyx/ST",
+"name": "N25Q064..1E",
+"id": "20BB17",
+"size": 8388608,
+"page": 256,
+"vmin": 1700,
+"vmax": 2000,
+"erase": [
+"20",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Micron/Numonyx/ST",
+"name": "N25Q064..3E",
+"id": "20BA17",
+"size": 8388608,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Micron/Numonyx/ST",
+"name": "N25Q128..1E",
+"id": "20BB18",
+"size": 16777216,
+"page": 256,
+"vmin": 1700,
+"vmax": 2000,
+"erase": [
+"20",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Micron/Numonyx/ST",
+"name": "N25Q128..3E",
+"id": "20BA18",
+"size": 16777216,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Micron/Numonyx/ST",
+"name": "N25Q256..1E",
+"id": "20BB19",
+"size": 33554432,
+"page": 256,
+"vmin": 1700,
+"vmax": 2000,
+"erase": [
+"20",
+"21",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "Micron/Numonyx/ST",
+"name": "N25Q256..3E",
+"id": "20BA19",
+"size": 33554432,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"21",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "Micron/Numonyx/ST",
+"name": "N25Q512..1G",
+"id": "20BB20",
+"size": 67108864,
+"page": 256,
+"vmin": 1700,
+"vmax": 2000,
+"erase": [
+"20",
+"21",
+"C4",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "Micron/Numonyx/ST",
+"name": "N25Q512..3G",
+"id": "20BA20",
+"size": 67108864,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"21",
+"C4",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "Nantronics",
+"name": "N25S10",
+"id": "D53011",
+"size": 131072,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Nantronics",
+"name": "N25S16",
+"id": "D53015",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Nantronics",
+"name": "N25S20",
+"id": "D53012",
+"size": 262144,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Nantronics",
+"name": "N25S40",
+"id": "D53013",
+"size": 524288,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Nantronics",
+"name": "N25S80",
+"id": "D53014",
+"size": 1048576,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "PMC",
+"name": "Pm25LD010(C)",
+"id": "7F9D0021",
+"size": 131072,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "PMC",
+"name": "Pm25LD020(C)",
+"id": "7F9D0022",
+"size": 262144,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "PMC",
+"name": "Pm25LD040(C)",
+"id": "7F9D007E",
+"size": 524288,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "PMC",
+"name": "Pm25LD256C",
+"id": "7F9D002F",
+"size": 32768,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "PMC",
+"name": "Pm25LD512(C)",
+"id": "7F9D0020",
+"size": 65536,
+"page": 256,
+"vmin": 2300,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "PMC",
+"name": "Pm25LQ016",
+"id": "7F9D0045",
+"size": 2097152,
+"page": 256,
+"vmin": 2300,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "PMC",
+"name": "Pm25LQ020",
+"id": "7F9D0042",
+"size": 262144,
+"page": 256,
+"vmin": 2300,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "PMC",
+"name": "Pm25LQ032C",
+"id": "7F9D0046",
+"size": 4194304,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "PMC",
+"name": "Pm25LQ040",
+"id": "7F9D0043",
+"size": 524288,
+"page": 256,
+"vmin": 2300,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "PMC",
+"name": "Pm25LQ080",
+"id": "7F9D0044",
+"size": 1048576,
+"page": 256,
+"vmin": 2300,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "PMC",
+"name": "Pm25LV010A",
+"id": "7F9D007C",
+"size": 131072,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "PMC",
+"name": "Pm25LV016B",
+"id": "7F9D0014",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "PMC",
+"name": "Pm25LV020",
+"id": "7F9D007D",
+"size": 262144,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "PMC",
+"name": "Pm25LV040",
+"id": "7F9D007E",
+"size": 524288,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "PMC",
+"name": "Pm25LV080B",
+"id": "7F9D0013",
+"size": 1048576,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "PUYA",
+"name": "P25Q06H",
+"id": "854010",
+"size": 65536,
+"page": 256,
+"vmin": 2300,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"81",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "PUYA",
+"name": "P25Q11H",
+"id": "854011",
+"size": 131072,
+"page": 256,
+"vmin": 2300,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"81",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "PUYA",
+"name": "P25Q21H",
+"id": "854012",
+"size": 262144,
+"page": 256,
+"vmin": 2300,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"81",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "PUYA",
+"name": "P25D80H",
+"id": "856014",
+"size": 1048576,
+"page": 256,
+"vmin": 2300,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"81",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "PUYA",
+"name": "P25D32SH/P25Q32SH",
+"id": "856016",
+"size": 4194304,
+"page": 256,
+"vmin": 2300,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"81",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Sanyo",
+"name": "LE25FU206A",
+"id": "620612",
+"size": 262144,
+"page": 256,
+"vmin": 2300,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Sanyo",
+"name": "LE25FU406C/LE25U40CMC",
+"id": "620613",
+"size": 524288,
+"page": 256,
+"vmin": 2300,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Sanyo",
+"name": "LE25FW203A",
+"id": "621600",
+"size": 262144,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8",
+"DB"
+],
+"4ba": false
+},
+{
+"vendor": "Sanyo",
+"name": "LE25FW403A",
+"id": "621100",
+"size": 524288,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8",
+"DB"
+],
+"4ba": false
+},
+{
+"vendor": "Spansion",
+"name": "S25FL004A",
+"id": "010212",
+"size": 524288,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Spansion",
+"name": "S25FL008A",
+"id": "010213",
+"size": 1048576,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Spansion",
+"name": "S25FL016A",
+"id": "010214",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Spansion",
+"name": "S25FL032A/P",
+"id": "010215",
+"size": 4194304,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Spansion",
+"name": "S25FL064A/P",
+"id": "010216",
+"size": 8388608,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Spansion",
+"name": "S25FL116K/S25FL216K",
+"id": "014015",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Spansion",
+"name": "S25FL127S-256kB",
+"id": "012018",
+"size": 16777216,
+"page": 512,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Spansion",
+"name": "S25FL127S-64kB",
+"id": "012018",
+"size": 16777216,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Spansion",
+"name": "S25FL128L",
+"id": "016018",
+"size": 16777216,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Spansion",
+"name": "S25FL128P......0",
+"id": "012018",
+"size": 16777216,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Spansion",
+"name": "S25FL128P......1",
+"id": "012018",
+"size": 16777216,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Spansion",
+"name": "S25FL128S......0",
+"id": "012018",
+"size": 16777216,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Spansion",
+"name": "S25FL128S......1",
+"id": "012018",
+"size": 16777216,
+"page": 512,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Spansion",
+"name": "S25FL129P......0",
+"id": "012018",
+"size": 16777216,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Spansion",
+"name": "S25FL129P......1",
+"id": "012018",
+"size": 16777216,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Spansion",
+"name": "S25FL132K",
+"id": "014016",
+"size": 4194304,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Spansion",
+"name": "S25FL164K",
+"id": "014017",
+"size": 8388608,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Spansion",
+"name": "S25FL204K",
+"id": "014013",
+"size": 524288,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Spansion",
+"name": "S25FL208K",
+"id": "014014",
+"size": 1048576,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Spansion",
+"name": "S25FL256L",
+"id": "016019",
+"size": 33554432,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"21",
+"52",
+"53",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "Spansion",
+"name": "S25FL256S......0",
+"id": "010219",
+"size": 33554432,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "SST",
+"name": "SST25VF016B",
+"id": "BF2541",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "SST",
+"name": "SST25VF020B",
+"id": "BF258C",
+"size": 262144,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "SST",
+"name": "SST25VF032B",
+"id": "BF254A",
+"size": 4194304,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "SST",
+"name": "SST25VF040B",
+"id": "BF258D",
+"size": 524288,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "SST",
+"name": "SST25VF064C",
+"id": "BF254B",
+"size": 8388608,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "SST",
+"name": "SST25VF080B",
+"id": "BF258E",
+"size": 1048576,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "SST",
+"name": "SST25WF010",
+"id": "BF2502",
+"size": 131072,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7"
+],
+"4ba": false
+},
+{
+"vendor": "SST",
+"name": "SST25WF020",
+"id": "BF2503",
+"size": 262144,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "SST",
+"name": "SST25WF020A",
+"id": "621612",
+"size": 262144,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "SST",
+"name": "SST25WF040",
+"id": "BF2504",
+"size": 524288,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "SST",
+"name": "SST25WF040B",
+"id": "621613",
+"size": 524288,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "SST",
+"name": "SST25WF080",
+"id": "BF2505",
+"size": 1048576,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "SST",
+"name": "SST25WF080B",
+"id": "621614",
+"size": 1048576,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "SST",
+"name": "SST25WF512",
+"id": "BF2501",
+"size": 65536,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7"
+],
+"4ba": false
+},
+{
+"vendor": "SST",
+"name": "SST26VF016B(A)",
+"id": "BF2641",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "SST",
+"name": "SST26VF032B(A)",
+"id": "BF2642",
+"size": 4194304,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "SST",
+"name": "SST26VF064B(A)",
+"id": "BF2643",
+"size": 8388608,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25P16",
+"id": "EF2015",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25P32",
+"id": "EF2016",
+"size": 4194304,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25P80",
+"id": "EF2014",
+"size": 1048576,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25Q128.V",
+"id": "EF4018",
+"size": 16777216,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25Q128.V..M",
+"id": "EF7018",
+"size": 16777216,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25Q128.W",
+"id": "EF6018",
+"size": 16777216,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25Q128.JW.DTR",
+"id": "EF8018",
+"size": 16777216,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25Q16JV_M",
+"id": "EF7015",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25Q16.V",
+"id": "EF4015",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25Q16.W",
+"id": "EF6015",
+"size": 2097152,
+"page": 256,
+"vmin": 1700,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25Q20.W",
+"id": "EF5012",
+"size": 262144,
+"page": 256,
+"vmin": 1700,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25Q256FV",
+"id": "EF4019",
+"size": 33554432,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": true
+},
+{
+"vendor": "Winbond",
+"name": "W25Q256JV_Q",
+"id": "EF4019",
+"size": 33554432,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"21",
+"52",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "Winbond",
+"name": "W25Q256JV_M",
+"id": "EF7019",
+"size": 33554432,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"21",
+"52",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "Winbond",
+"name": "W25Q512JV_M",
+"id": "EF7020",
+"size": 67108864,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"21",
+"52",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "Winbond",
+"name": "W25Q256JW",
+"id": "EF6019",
+"size": 33554432,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"21",
+"52",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "Winbond",
+"name": "W25R256JW",
+"id": "EF6019",
+"size": 33554432,
+"page": 256,
+"vmin": 1700,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": true
+},
+{
+"vendor": "Winbond",
+"name": "W25R512NW/W74M51NW",
+"id": "EF6020",
+"size": 67108864,
+"page": 256,
+"vmin": 1700,
+"vmax": 1950,
+"erase": [
+"20",
+"21",
+"52",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "Winbond",
+"name": "W25Q256JW_DTR",
+"id": "EF8019",
+"size": 33554432,
+"page": 256,
+"vmin": 1700,
+"vmax": 1950,
+"erase": [
+"20",
+"21",
+"52",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "Winbond",
+"name": "W25Q32BV/W25Q32CV/W25Q32DV",
+"id": "EF4016",
+"size": 4194304,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25Q32FV",
+"id": "EF4016",
+"size": 4194304,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25Q32JV_M",
+"id": "EF7016",
+"size": 4194304,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25Q32JV",
+"id": "EF4016",
+"size": 4194304,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25Q32BW/W25Q32CW/W25Q32DW",
+"id": "EF6016",
+"size": 4194304,
+"page": 256,
+"vmin": 1700,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25Q32FW",
+"id": "EF6016",
+"size": 4194304,
+"page": 256,
+"vmin": 1700,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25Q32JW...Q",
+"id": "EF6016",
+"size": 4194304,
+"page": 256,
+"vmin": 1700,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25Q32JW...M",
+"id": "EF8016",
+"size": 4194304,
+"page": 256,
+"vmin": 1700,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25Q40.V",
+"id": "EF4013",
+"size": 524288,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25Q40BW",
+"id": "EF5013",
+"size": 524288,
+"page": 256,
+"vmin": 1700,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25Q40EW",
+"id": "EF6013",
+"size": 524288,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25Q512JV",
+"id": "EF4020",
+"size": 67108864,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"21",
+"52",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "Winbond",
+"name": "W25Q01JV",
+"id": "EF4021",
+"size": 134217728,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"21",
+"52",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "Winbond",
+"name": "W25Q512NW-IM",
+"id": "EF8020",
+"size": 67108864,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"21",
+"52",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "Winbond",
+"name": "W25Q64BV/W25Q64CV/W25Q64FV",
+"id": "EF4017",
+"size": 8388608,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25Q64JV-.Q",
+"id": "EF4017",
+"size": 8388608,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25Q64JV-.M",
+"id": "EF7017",
+"size": 8388608,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25Q64.W",
+"id": "EF6017",
+"size": 8388608,
+"page": 256,
+"vmin": 1700,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25Q64JW...M",
+"id": "EF8017",
+"size": 8388608,
+"page": 256,
+"vmin": 1700,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25Q80BV/W25Q80DV",
+"id": "EF4014",
+"size": 1048576,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25Q80RV",
+"id": "EF4014",
+"size": 1048576,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25Q80BW",
+"id": "EF5014",
+"size": 1048576,
+"page": 256,
+"vmin": 1700,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25Q80EW",
+"id": "EF6014",
+"size": 1048576,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25X05",
+"id": "EF3010",
+"size": 65536,
+"page": 256,
+"vmin": 2300,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25X10",
+"id": "EF3011",
+"size": 131072,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25X16",
+"id": "EF3015",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25X20",
+"id": "EF3012",
+"size": 262144,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25X32",
+"id": "EF3016",
+"size": 4194304,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25X40",
+"id": "EF3013",
+"size": 524288,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25X64",
+"id": "EF3017",
+"size": 8388608,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W25X80",
+"id": "EF3014",
+"size": 1048576,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W35T02NW",
+"id": "EF5B1C",
+"size": 268435456,
+"page": 256,
+"vmin": 1650,
+"vmax": 2000,
+"erase": [
+"20",
+"21",
+"52",
+"5C",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "Winbond",
+"name": "W77Q16JW",
+"id": "EF8A16",
+"size": 2097152,
+"page": 256,
+"vmin": 1700,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W77Q32JW",
+"id": "EF8A16",
+"size": 4194304,
+"page": 256,
+"vmin": 1700,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Winbond",
+"name": "W77Q64JV",
+"id": "EF4A17",
+"size": 8388608,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": true
+},
+{
+"vendor": "Winbond",
+"name": "W77Q128JV",
+"id": "EF4A18",
+"size": 16777216,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": true
+},
+{
+"vendor": "Winbond",
+"name": "W77Q64JW",
+"id": "EF8A17",
+"size": 8388608,
+"page": 256,
+"vmin": 1700,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": true
+},
+{
+"vendor": "Winbond",
+"name": "W77Q128JW",
+"id": "EF8A18",
+"size": 16777216,
+"page": 256,
+"vmin": 1700,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": true
+},
+{
+"vendor": "Winbond",
+"name": "W77Q01NWQ",
+"id": "EF8A1B",
+"size": 134217728,
+"page": 256,
+"vmin": 1700,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"D8"
+],
+"4ba": true
+},
+{
+"vendor": "Winbond",
+"name": "W77T25NWS",
+"id": "EF8E19",
+"size": 33554432,
+"page": 256,
+"vmin": 1700,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": true
+},
+{
+"vendor": "Winbond",
+"name": "W77T51NWD",
+"id": "EF8E1A",
+"size": 67108864,
+"page": 256,
+"vmin": 1700,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"D8"
+],
+"4ba": true
+},
+{
+"vendor": "Winbond",
+"name": "W77T01NWQ",
+"id": "EF8E1B",
+"size": 134217728,
+"page": 256,
+"vmin": 1700,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"D8"
+],
+"4ba": true
+},
+{
+"vendor": "Winbond",
+"name": "W77T64NW",
+"id": "EF8E17",
+"size": 8388608,
+"page": 256,
+"vmin": 1700,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": true
+},
+{
+"vendor": "Winbond",
+"name": "W77T12NW",
+"id": "EF8E18",
+"size": 16777216,
+"page": 256,
+"vmin": 1700,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": true
+},
+{
+"vendor": "XMC",
+"name": "XM25QH80B",
+"id": "204014",
+"size": 1048576,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "XMC",
+"name": "XM25QU80B",
+"id": "205014",
+"size": 1048576,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "XMC",
+"name": "XM25QH16C/XM25QH16D",
+"id": "204015",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "XMC",
+"name": "XM25QU16C",
+"id": "205015",
+"size": 2097152,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "XMC",
+"name": "XM25QH32C/XM25QH32D",
+"id": "204016",
+"size": 4194304,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "XMC",
+"name": "XM25QU32C",
+"id": "205016",
+"size": 4194304,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "XMC",
+"name": "XM25QH64C/XM25QH64D",
+"id": "204017",
+"size": 8388608,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "XMC",
+"name": "XM25QU64C/XM25LU64C",
+"id": "204117",
+"size": 8388608,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "XMC",
+"name": "XM25QH64A",
+"id": "207017",
+"size": 8388608,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "XMC",
+"name": "XM25QH128A",
+"id": "207018",
+"size": 16777216,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "XMC",
+"name": "XM25QH128C/XM25QH128D",
+"id": "204018",
+"size": 16777216,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "XMC",
+"name": "XM25QU128C/XM25QU128D",
+"id": "204118",
+"size": 16777216,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "XMC",
+"name": "XM25RH128C",
+"id": "204318",
+"size": 16777216,
+"page": 256,
+"vmin": 2300,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "XMC",
+"name": "XM25QH256C/XM25QH256D",
+"id": "204019",
+"size": 33554432,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": true
+},
+{
+"vendor": "XMC",
+"name": "XM25QU256C/XM25QU256D",
+"id": "204119",
+"size": 33554432,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": true
+},
+{
+"vendor": "XMC",
+"name": "XM25RU256C",
+"id": "204419",
+"size": 33554432,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": true
+},
+{
+"vendor": "XMC",
+"name": "XM25QH512C/XM25QH512D",
+"id": "204020",
+"size": 67108864,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"21",
+"52",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "XMC",
+"name": "XM25QU512C/XM25QU512D",
+"id": "204120",
+"size": 67108864,
+"page": 256,
+"vmin": 1650,
+"vmax": 1950,
+"erase": [
+"20",
+"21",
+"52",
+"60",
+"C7",
+"D8",
+"DC"
+],
+"4ba": true
+},
+{
+"vendor": "XTX Technology Limited",
+"name": "XT25F02E",
+"id": "0B4012",
+"size": 262144,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "XTX Technology Limited",
+"name": "XT25F64B",
+"id": "0B4017",
+"size": 8388608,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "XTX Technology Limited",
+"name": "XT25F128B",
+"id": "0B4018",
+"size": 16777216,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Zbit Semiconductor",
+"name": "ZB25VQ16",
+"id": "0E4015",
+"size": 2097152,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Zetta Device",
+"name": "ZD25D20",
+"id": "BA2012",
+"size": 262144,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+},
+{
+"vendor": "Zetta Device",
+"name": "ZD25D40",
+"id": "BA2013",
+"size": 524288,
+"page": 256,
+"vmin": 2700,
+"vmax": 3600,
+"erase": [
+"20",
+"52",
+"60",
+"C7",
+"D8"
+],
+"4ba": false
+}
+]
