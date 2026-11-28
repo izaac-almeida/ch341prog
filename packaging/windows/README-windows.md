@@ -39,8 +39,9 @@ Fluxo em tempo de execução no Windows:
 A compilação cruzada Linux -> Windows **não é suportada** para a GUI. O PyGObject e o GTK4 dependem de introspecção GObject (`GI` / `.typelib`), loaders `gdk-pixbuf`, schemas GLib, DLLs MinGW UCRT64 e do bootloader Windows do PyInstaller — tudo isso precisa ser analisado e coletado dentro de um Python nativo do Windows.
 
 Por isso, os caminhos suportados são:
-1. **Localmente no Windows** usando **MSYS2 (UCRT64)**; ou
-2. **Automatizado na nuvem** via **GitHub Actions** (`windows-latest`).
+1. **Localmente no Windows** usando **MSYS2 (UCRT64)**;
+2. **Automatizado na nuvem** via **GitHub Actions** (`windows-latest`); ou
+3. **VM Windows local (VMware/VirtualBox)** via **SSH** (`tools/vm-build.sh`).
 
 ---
 
@@ -95,6 +96,60 @@ O workflow já está ativo em `.github/workflows/windows.yml`.
 3. O runner `windows-latest` configura o MSYS2 UCRT64, executa os testes unitários, compila o bundle com `build-msys2.sh`, testa `ch341prog.exe -L`, gera o instalador Inno Setup e publica como artifacts:
    - `ch341prog-windows-x64-zip` (`ch341prog-windows-x64.zip`, versão portátil)
    - `ch341prog-windows-x64-installer` (`ch341prog-*-setup-x64.exe`, instalador)
+
+### Opção C — VM Windows local (VMware/VirtualBox) via SSH
+
+Para compilar localmente a partir do Linux usando uma VM Windows 10/11 (VMware/VirtualBox) com rede acessível via SSH:
+
+1. **Pré-requisito na VM (PowerShell como Administrador, uma única vez):**
+   - Instale o OpenSSH Server. Em builds Insider, o `Add-WindowsCapability` para `OpenSSH.Server` pode falhar; nesse caso, use `winget install --id Microsoft.OpenSSH.Preview -e`.
+   - Autorize a chave pública em `C:\ProgramData\ssh\administrators_authorized_keys` (com `icacls /inheritance:r` concedendo `Administrators:F` e `SYSTEM:F`).
+   - Defina o `DefaultShell` do `sshd` como `powershell.exe` em `HKLM:\SOFTWARE\OpenSSH`.
+   - Crie a regra de firewall para TCP 22 com `-Profile Any`.
+
+   Exemplo completo no PowerShell (como Administrador):
+   ```powershell
+   # 1) Instalar OpenSSH Server (em builds Insider, prefira winget se Add-WindowsCapability falhar)
+   # Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+   winget install --id Microsoft.OpenSSH.Preview -e
+
+   Start-Service sshd
+   Set-Service -Name sshd -StartupType Automatic
+
+   # 2) Autorizar chave pública para administradores
+   "<SUA_CHAVE_PUBLICA>" | Set-Content -Encoding ascii C:\ProgramData\ssh\administrators_authorized_keys
+   icacls C:\ProgramData\ssh\administrators_authorized_keys /inheritance:r /grant "Administrators:F" /grant "SYSTEM:F"
+
+   # 3) Definir PowerShell como shell padrão do sshd
+   New-Item -Path HKLM:\SOFTWARE\OpenSSH -Force | Out-Null
+   New-ItemProperty -Path HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -PropertyType String -Force | Out-Null
+
+   # 4) Liberar porta 22 no firewall em qualquer perfil de rede
+   New-NetFirewallRule -Name "OpenSSH-Server-In-TCP" -DisplayName "OpenSSH Server (sshd)" -Enabled True -Direction Inbound -Protocol TCP -Action Allow -LocalPort 22 -Profile Any
+   ```
+
+2. **No Linux:**
+   - Gere um par de chaves SSH (se ainda não tiver):
+     ```bash
+     ssh-keygen -t ed25519 -f ~/.ssh/ch341-vm
+     ```
+     Copie o conteúdo de `~/.ssh/ch341-vm.pub` para `<SUA_CHAVE_PUBLICA>` na etapa anterior.
+   - Dispare o build remoto:
+     ```bash
+     tools/vm-build.sh -k ~/.ssh/ch341-vm USUARIO@IP_DA_VM
+     ```
+   - Argumentos extras para o script PowerShell podem ser passados depois de `--` (ex.: `tools/vm-build.sh -k ~/.ssh/ch341-vm USUARIO@IP_DA_VM -- -SkipInstaller`).
+   - Os artefatos coletados ficam em `dist/windows-vm/` (ZIP portátil, instalador `.exe` se gerado e `build.log`).
+
+3. **O que roda na VM:**
+   - O script `packaging/windows/vm/build-in-guest.ps1` executa de forma **idempotente** as etapas: `msys2-install`, `msys2-update`, `pacman-deps`, `tests`, `pyinstaller`, `smoke`, `zip`, `installer` e `output`.
+   - O log completo é gravado em `C:\ch341prog-build\build.log`.
+   - O resultado final é registrado em `status.txt` (`C:\ch341prog-build\status.txt`) com `OK` ou `FAIL: etapa: mensagem`.
+
+4. **Armadilhas conhecidas:**
+   - **Token sem elevação no SSH:** sessões SSH de contas locais recebem token sem elevação devido ao filtro de UAC remoto; por isso, o Inno Setup é instalado por usuário (`/CURRENTUSER`) e o MSYS2 em `C:\msys64` não precisa de privilégios de administrador.
+   - **`gpg-agent` travando a sessão SSH:** o `gpg-agent` iniciado pelo `pacman-key`/`pacman` permanece preso aos descritores da sessão SSH e impede o término do comando; o script executa `gpgconf --kill all` após cada chamada ao `bash`.
+   - **`Invoke-WebRequest` lento no PowerShell 5.1:** a barra de progresso degrada fortemente o download; o script define `$ProgressPreference = 'SilentlyContinue'`.
 
 ---
 
