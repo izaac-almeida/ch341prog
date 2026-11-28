@@ -108,4 +108,6 @@ def main(root):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "/home/m4g0/flashrom-build/flashrom")
+    if len(sys.argv) != 2:
+        sys.exit("uso: gen_flashrom_db.py <fonte do flashrom>  (ex.: git clone https://github.com/flashrom/flashrom)")
+    main(sys.argv[1])
