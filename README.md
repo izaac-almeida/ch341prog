@@ -47,7 +47,7 @@ Outras melhorias:
   Chips acima de 16 MiB usam endereço de 4 bytes.
 - **Editor hexadecimal**, busca de chip por nome, fabricante ou ID, e tema claro/escuro.
 
-Validado em hardware real: W25Q128 (Linux e Windows) e MX25L3205 (Linux). Em ambos,
+Validado em hardware real, no Linux e no Windows: W25Q128 e MX25L3205. Em todos os casos,
 as leituras bateram byte a byte com o flashrom.
 
 ## Instalação no Windows (10/11, x64)
