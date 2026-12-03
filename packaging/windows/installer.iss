@@ -8,7 +8,7 @@
 ;   ISCC.exe /DAppVersion=0.2.0 packaging\windows\installer.iss
 
 #ifndef AppVersion
-  #define AppVersion "0.1.0"
+  #define AppVersion "0.2.0"
 #endif
 
 #ifndef DistDir
@@ -19,7 +19,7 @@
   #define OutDir "..\..\dist"
 #endif
 
-#define AppName "ch341prog"
+#define AppName "CH341 PROGRAMMER"
 #define AppGuiExe "ch341prog-gui.exe"
 #define AppCliExe "ch341prog.exe"
 
@@ -28,8 +28,9 @@ AppId={{8F3D4B21-6C9E-4A72-9D1B-5E0A2C4F8310}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
-AppPublisher=ch341prog
-DefaultDirName={autopf}\{#AppName}
+AppPublisher=CH341 PROGRAMMER
+; pasta mantém o nome técnico: PATH, hw-test.ps1 e atualizações dependem dela
+DefaultDirName={autopf}\ch341prog
 DefaultGroupName={#AppName}
 DisableProgramGroupPage=auto
 OutputDir={#OutDir}
@@ -47,6 +48,7 @@ ArchitecturesInstallIn64BitMode=x64
 PrivilegesRequired=admin
 PrivilegesRequiredOverridesAllowed=dialog
 ChangesEnvironment=yes
+SetupIconFile=..\icons\ch341prog.ico
 UninstallDisplayIcon={app}\{#AppGuiExe}
 
 [Languages]
@@ -61,11 +63,13 @@ Name: "addtopath"; Description: "Adicionar pasta de instalação ao PATH (permit
 Source: "{#DistDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{group}\ch341prog"; Filename: "{app}\{#AppGuiExe}"; WorkingDir: "{app}"; Comment: "Programador CH341A (Interface Gráfica)"
-Name: "{group}\Desinstalar ch341prog"; Filename: "{uninstallexe}"
-Name: "{autodesktop}\ch341prog"; Filename: "{app}\{#AppGuiExe}"; WorkingDir: "{app}"; Tasks: desktopicon; Comment: "Programador CH341A (Interface Gráfica)"
+Name: "{group}\{#AppName}"; Filename: "{app}\{#AppGuiExe}"; WorkingDir: "{app}"; Comment: "Programador CH341A (Interface Gráfica)"
+Name: "{group}\Instalar driver USB (Zadig)"; Filename: "{app}\driver\zadig.exe"; WorkingDir: "{app}\driver"; Comment: "Instala o driver WinUSB no CH341A (USB ID 1A86:5512)"
+Name: "{group}\Desinstalar {#AppName}"; Filename: "{uninstallexe}"
+Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppGuiExe}"; WorkingDir: "{app}"; Tasks: desktopicon; Comment: "Programador CH341A (Interface Gráfica)"
 
 [Run]
+Filename: "{app}\driver\zadig.exe"; WorkingDir: "{app}\driver"; Description: "Instalar o driver WinUSB do CH341A agora (abre o Zadig)"; Flags: postinstall shellexec nowait skipifsilent unchecked
 Filename: "{app}\{#AppGuiExe}"; Description: "Abrir o ch341prog agora"; Flags: nowait postinstall skipifsilent
 
 [Code]
@@ -172,8 +176,9 @@ begin
     'NÃO funciona com a libusb.' + #13#10 + #13#10 +
     'Como instalar o driver WinUSB com o Zadig:' + #13#10 +
     '  1. Conecte o CH341A com o jumper em modo programador (pinos 1-2).' + #13#10 +
-    '  2. Baixe e abra o Zadig (https://zadig.akeo.ie/) como Administrador.' + #13#10 +
-    '  3. No menu, marque: Options -> List All Devices.' + #13#10 +
+    '  2. Abra o Zadig (já incluído): menu Iniciar -> ch341prog -> "Instalar driver USB (Zadig)",' + #13#10 +
+    '     ou marque a opção na última tela deste instalador. Ele pede permissão de Administrador.' + #13#10 +
+    '  3. A lista já mostra todos os dispositivos (Options -> List All Devices vem marcado).' + #13#10 +
     '  4. Selecione "USB-EPP/I2C... CH341A" (confira USB ID: 1A86 5512).' + #13#10 +
     '  5. Escolha o driver alvo "WinUSB" e clique em "Install Driver" / "Replace Driver".' + #13#10 + #13#10 +
     'Precisa voltar depois para o driver da WCH (NeoProgrammer)?' + #13#10 +

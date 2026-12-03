@@ -54,7 +54,8 @@ scp -q "${SSH_OPTS[@]}" "$TMP/src.tar.gz" "$TARGET:C:/ch341prog-build/src.tar.gz
 gssh "tar -xzf '$GUEST_ROOT\src.tar.gz' -C '$GUEST_ROOT\src'; Remove-Item '$GUEST_ROOT\src.tar.gz'"
 
 # Apaga o status do build anterior antes de abrir o painel, senão ele lê o resultado velho e fecha.
-gssh "Remove-Item '$GUEST_ROOT\status.txt' -ErrorAction SilentlyContinue"
+# Test-Path antes: Remove-Item de arquivo ausente sai com código 1 no ssh e o set -e para tudo.
+gssh "if (Test-Path '$GUEST_ROOT\status.txt') { Remove-Item '$GUEST_ROOT\status.txt' }"
 
 # Painel de progresso na área de trabalho da VM (só se houver alguém logado no console).
 # O SSH roda numa sessão sem tela: a janela é aberta por uma tarefa agendada interativa.

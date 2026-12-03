@@ -9,6 +9,7 @@ Pinos (bits do registrador UIO):
 O hardware SPI do CH341 é LSB-first; invertemos os bits de cada byte em
 software para falar MSB-first com as memórias, como o flashrom faz.
 """
+import atexit
 import threading
 import time
 
@@ -34,11 +35,29 @@ I2C_SPEEDS = {"20k": 0, "100k": 1, "400k": 2, "750k": 3}
 PINS_IDLE = 0x37   # CS0 = 1
 PINS_CS0_LOW = 0x36  # CS0 = 0
 
+# Na placa CH341A preta o CH341 é alimentado com 5 V: CS/SCK/MOSI saem em 5 V
+# mesmo com o VCC da memória em 3,3 V. Software não muda isso; o que dá para
+# fazer é só manter os pinos como saída durante a operação (Hi-Z no resto).
+LOGIC_5V_NOTE = ("Aviso: na placa CH341A preta sem modificação, CS/SCK/MOSI saem em 5 V mesmo com "
+                 "o chip em 3,3 V. Meça com o multímetro; se der 5 V, faça o mod 3,3 V ou use um "
+                 "conversor de nível (os pinos só ficam ativos durante a operação).")
+
 REV = bytes(int(f"{i:08b}"[::-1], 2) for i in range(256))
 
 
 class CH341Error(Exception):
     pass
+
+
+_OPEN = set()   # dispositivos abertos; close() remove
+
+
+@atexit.register
+def release_all():
+    """Põe em Hi-Z os pinos de todo CH341 ainda aberto (saída do programa,
+    sinal, exceção não tratada). Melhor esforço: ignora erros de USB."""
+    for dev in list(_OPEN):
+        dev.close()
 
 
 class CH341:
@@ -53,15 +72,26 @@ class CH341:
         self.t = transport or BulkDevice(VID, PID, EP_OUT, EP_IN)
         self._cs_active = False
         self._cs_high_active = False  # True em Microwire (CS ativo em nível alto)
-        self.stale_bytes = self.t.drain() if hasattr(self.t, "drain") else 0
-        self.set_speed(i2c_speed)
-        self.enable_pins(True)
+        self._closed = False
+        try:
+            self.stale_bytes = self.t.drain() if hasattr(self.t, "drain") else 0
+            self.set_speed(i2c_speed)
+            _OPEN.add(self)
+            self.enable_pins(True)
+        except BaseException:
+            self.close()
+            raise
 
     # ------------------------------------------------------------ básico
     def close(self):
+        """Solta os pinos (Hi-Z) e fecha o USB. Pode ser chamado mais de uma vez."""
+        if self._closed:
+            return
+        self._closed = True
+        _OPEN.discard(self)
         try:
-            self.enable_pins(False)
-        except (USBError, OSError):
+            self._uio(UIO_OUT | PINS_IDLE, UIO_DIR | 0x00)
+        except Exception:  # noqa: BLE001 - USB pode já ter caído; fecha assim mesmo
             pass
         self.t.close()
 

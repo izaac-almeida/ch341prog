@@ -62,6 +62,8 @@ class SpiNor(Memory):
     READ, PP, WREN, WRDI, RDSR, RDSR2, WRSR = 0x03, 0x02, 0x06, 0x04, 0x05, 0x35, 0x01
     SE_4K, BE_32K, BE_64K, CE = 0x20, 0x52, 0xD8, 0xC7
     EN4B, EX4B, RDID, RSTEN, RST = 0xB7, 0xE9, 0x9F, 0x66, 0x99
+    RDSFDP = 0x5A
+    BAD_IDS = (b"\xff\xff\xff", b"\x00\x00\x00")
 
     READ_CHUNK = 16 * 1024
 
@@ -73,6 +75,10 @@ class SpiNor(Memory):
         self.page = (chip.page if chip else 256) or 256
         self.erasers = set(chip.extra.get("erase", [])) if chip else set()
         self._4b = False
+        self.sfdp = None
+        self.warnings = []
+        self.unstable = False        # leituras repetidas diferiram na detecção
+        self.allow_unstable = False  # CLI --force
 
     # ---------------------------------------------------- comandos
     def cmd(self, op, data=b"", rx=0):
@@ -116,22 +122,36 @@ class SpiNor(Memory):
             self._4b = False
 
     # ---------------------------------------------------- detecção
+    ID_READS = 5        # leituras do JEDEC ID por detecção
+    ID_MIN_VOTES = 3    # mínimo de leituras iguais para aceitar
+    CONTACT_BYTES = 4096
+
+    def read_sfdp(self, addr=0, n=8):
+        """Lê a tabela SFDP (5A + endereço de 3 bytes + 1 byte dummy)."""
+        return self.dev.spi(bytes([self.RDSFDP]) + addr.to_bytes(3, "big") + b"\x00", n)
+
+    def _vote_id(self):
+        reads = [self.jedec_id() for _ in range(self.ID_READS)]
+        valid = [r for r in reads if r not in self.BAD_IDS]
+        best = max(valid, key=valid.count) if valid else reads[-1]
+        return best, valid.count(best), reads
+
     def detect(self):
-        # Exige duas leituras iguais seguidas: mau contato no soquete/garra
-        # já devolveu um ID aleatório isolado (20C6BD em vez de EF4018).
-        jid = self.jedec_id()
-        for _ in range(4):
-            again = self.jedec_id()
-            if again == jid:
-                break
-            jid = again
-        else:
-            raise MemoryError_(f"JEDEC ID instável (última leitura {jid.hex().upper()}): "
-                               "mau contato no soquete/garra ou fio solto")
-        hexid = jid.hex().upper()
-        if jid in (b"\xff\xff\xff", b"\x00\x00\x00"):
-            raise MemoryError_(f"nenhum chip SPI respondeu (ID {hexid}): confira o encaixe, "
+        # Consenso entre várias leituras: mau contato ou nível lógico ruim já
+        # devolveu um ID aleatório isolado (20C6BD em vez de EF4018).
+        jid, votes, reads = self._vote_id()
+        seen = ", ".join(r.hex().upper() for r in reads)
+        if votes == 0:
+            raise MemoryError_(f"nenhum chip SPI respondeu (ID {jid.hex().upper()}): confira o encaixe, "
                                "a orientação do pino 1 e a tensão")
+        if votes < self.ID_MIN_VOTES:
+            raise MemoryError_(f"JEDEC ID instável ({seen}): mau contato no soquete/garra, "
+                               "fio solto ou nível lógico incompatível (CH341A em 5 V?)")
+        warnings = []
+        if votes < self.ID_READS:
+            warnings.append(f"ID oscilou em {self.ID_READS - votes} de {self.ID_READS} leituras "
+                            f"({seen}): contato ruim?")
+        hexid = jid.hex().upper()
         matches = self.db.by_id(hexid, "spi") if self.db else []
         if self.chip is None:
             if matches:
@@ -152,17 +172,43 @@ class SpiNor(Memory):
             raise MemoryError_(f"chip selecionado {self.chip.name} tem ID {self.chip.id}, "
                                f"mas o chip no soquete respondeu {hexid}")
         sr = self.status()
-        txt = f'{self.chip.vendor} "{self.chip.name}" ({self.size // 1024} KiB, SPI NOR) ID {hexid} SR=0x{sr:02X}'
+        self.sfdp = self.read_sfdp(0, 4) == b"SFDP"
+        txt = (f'{self.chip.vendor} "{self.chip.name}" ({self.size // 1024} KiB, SPI NOR) ID {hexid} '
+               f'SR=0x{sr:02X} SFDP={"sim" if self.sfdp else "não"}')
         if self.chip.extra.get("guess"):
             txt += "  [tamanho deduzido do ID, chip fora do banco]"
+            if not self.sfdp:
+                warnings.append("chip fora do banco e sem assinatura SFDP: o ID pode ser falso")
+        warnings += self._contact_check()
         others = [c.name for c in matches[1:]]
         if others:
             txt += "\n  mesmo ID: " + ", ".join(others[:8])
+        self.warnings = warnings
+        for w in warnings:
+            txt += "\n  ATENÇÃO: " + w
         return txt
+
+    def _contact_check(self):
+        """Lê o começo do chip duas vezes; leituras diferentes = contato/nível ruim."""
+        n = min(self.CONTACT_BYTES, self.size)
+        cmd = bytes([self.READ]) + (0).to_bytes(3, "big")   # 3 bytes: ainda fora do modo 4B
+        a = self.dev.spi(cmd, n)
+        b = self.dev.spi(cmd, n)
+        self.unstable = a != b
+        if not self.unstable:
+            return []
+        bad = sum(x != y for x, y in zip(a, b))
+        return [f"duas leituras dos primeiros {n} bytes diferiram em {bad} bytes: "
+                "contato ou nível lógico instável, não confie em leitura/gravação"]
 
     def _need_chip(self):
         if not self.size:
             self.detect()
+
+    def _need_stable(self):
+        if self.unstable and not self.allow_unstable:
+            raise MemoryError_("leituras instáveis na detecção: gravar/apagar bloqueado. Ajuste a "
+                               "garra/soquete e detecte de novo (na CLI, --force ignora)")
 
     # ---------------------------------------------------- proteção
     def unprotect(self):
@@ -204,6 +250,7 @@ class SpiNor(Memory):
     # ---------------------------------------------------- apagar
     def erase(self, progress=_noprog):
         self._need_chip()
+        self._need_stable()
         self.unprotect()
         progress("apagando chip", 0, 1)
         self.wren()
@@ -233,6 +280,7 @@ class SpiNor(Memory):
         chips grandes com poucas mudanças).
         """
         self._need_chip()
+        self._need_stable()
         data = self._fit(data)
         self.unprotect()
         if erase_first:
@@ -340,10 +388,14 @@ class SpiEeprom(Memory):
         self.dev.release()
         return bytes(out)
 
-    def _wait(self, timeout=0.05):
+    def _wait(self, timeout=0.05, min_polls=20):
+        # tempo E número mínimo de consultas: num host lento (VM, USB 3 com
+        # latência alta) 50 ms podem ser só 1 ou 2 leituras do status
         t0 = time.monotonic()
+        polls = 0
         while self.status() & 1:
-            if time.monotonic() - t0 > timeout:
+            polls += 1
+            if polls >= min_polls and time.monotonic() - t0 > timeout:
                 raise MemoryError_("timeout no ciclo de gravação da EEPROM")
 
     def write(self, data, progress=_noprog, erase_first=False, current=None):

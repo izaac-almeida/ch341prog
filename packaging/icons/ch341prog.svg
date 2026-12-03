@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+  <!-- Ícone do ch341prog: chip de BIOS (SOIC-8, 25-series SPI) numa placa do CH341A -->
+  <defs>
+    <linearGradient id="pcb" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f7a4d"/>
+      <stop offset="1" stop-color="#0d4a2c"/>
+    </linearGradient>
+    <linearGradient id="chip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3d42"/>
+      <stop offset="1" stop-color="#15171a"/>
+    </linearGradient>
+    <linearGradient id="pin" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f4f6f8"/>
+      <stop offset="1" stop-color="#a9b0b8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- placa -->
+  <rect x="8" y="8" width="240" height="240" rx="44" fill="url(#pcb)"/>
+  <rect x="8" y="8" width="240" height="240" rx="44" fill="none" stroke="#0a3520" stroke-width="4"/>
+
+  <!-- trilhas -->
+  <g fill="none" stroke="#e0b43c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+    <path d="M52 84 H34 V40"/>
+    <path d="M52 112 H24"/>
+    <path d="M52 140 H24"/>
+    <path d="M52 168 H34 V216"/>
+    <path d="M204 84 H222 V40"/>
+    <path d="M204 112 H232"/>
+    <path d="M204 140 H232"/>
+    <path d="M204 168 H222 V216"/>
+  </g>
+  <g fill="#e0b43c">
+    <circle cx="34" cy="40" r="9"/><circle cx="222" cy="40" r="9"/>
+    <circle cx="34" cy="216" r="9"/><circle cx="222" cy="216" r="9"/>
+  </g>
+  <g fill="#0d4a2c">
+    <circle cx="34" cy="40" r="4"/><circle cx="222" cy="40" r="4"/>
+    <circle cx="34" cy="216" r="4"/><circle cx="222" cy="216" r="4"/>
+  </g>
+
+  <!-- pinos -->
+  <g fill="url(#pin)">
+    <rect x="48" y="76" width="30" height="16" rx="3"/>
+    <rect x="48" y="104" width="30" height="16" rx="3"/>
+    <rect x="48" y="132" width="30" height="16" rx="3"/>
+    <rect x="48" y="160" width="30" height="16" rx="3"/>
+    <rect x="178" y="76" width="30" height="16" rx="3"/>
+    <rect x="178" y="104" width="30" height="16" rx="3"/>
+    <rect x="178" y="132" width="30" height="16" rx="3"/>
+    <rect x="178" y="160" width="30" height="16" rx="3"/>
+  </g>
+
+  <!-- corpo do chip -->
+  <rect x="66" y="58" width="124" height="140" rx="12" fill="url(#chip)"/>
+  <rect x="66" y="58" width="124" height="140" rx="12" fill="none" stroke="#000" stroke-opacity="0.5" stroke-width="3"/>
+  <circle cx="86" cy="78" r="8" fill="#5c6168"/>
+
+  <!-- marcação -->
+  <text x="128" y="138" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace"
+        font-weight="bold" font-size="38" fill="#f2f2f2" letter-spacing="1">BIOS</text>
+  <text x="128" y="170" text-anchor="middle" font-family="DejaVu Sans Mono, Consolas, monospace"
+        font-weight="bold" font-size="19" fill="#e0b43c">25Q · SPI</text>
+</svg>

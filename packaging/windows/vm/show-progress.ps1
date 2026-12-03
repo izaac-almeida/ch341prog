@@ -8,7 +8,7 @@ param(
 
 # Configura codificação UTF-8 e aparência inicial da janela (compatível com PowerShell 5.1 / conhost)
 try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch {}
-try { [Console]::Title = 'ch341prog — build Windows' } catch {}
+try { [Console]::Title = 'CH341 PROGRAMMER — build Windows' } catch {}
 try { [Console]::CursorVisible = $false } catch {}
 
 $logPath    = Join-Path $Root 'build.log'
@@ -119,12 +119,12 @@ function Read-LogIncremental {
     $fs = $null
     $sr = $null
     try {
-        # Abre com FileShare.ReadWrite para nunca bloquear o transcript em andamento
+        # FileShare ReadWrite+Delete: nunca bloquear o transcript (nem o -Force que recria o arquivo)
         $fs = New-Object System.IO.FileStream(
             $logPath,
             [System.IO.FileMode]::Open,
             [System.IO.FileAccess]::Read,
-            [System.IO.FileShare]::ReadWrite
+            ([System.IO.FileShare]::ReadWrite -bor [System.IO.FileShare]::Delete)
         )
 
         # Se o arquivo encolheu, trata como um novo build
@@ -259,7 +259,7 @@ function Render-Panel {
     $startStr   = $script:startTime.ToString('HH:mm:ss')
 
     $headerColor = if ($isOk) { [ConsoleColor]::Green } elseif ($isFail) { [ConsoleColor]::Red } else { [ConsoleColor]::Cyan }
-    $headerText  = "ch341prog · build Windows x64   |   Início: $startStr   |   Decorrido: $elapsedStr"
+    $headerText  = "CH341 PROGRAMMER · build Windows x64   |   Início: $startStr   |   Decorrido: $elapsedStr"
     Write-ClippedLine -Text $headerText -Width $width -Color $headerColor
     $rowsUsed++
 

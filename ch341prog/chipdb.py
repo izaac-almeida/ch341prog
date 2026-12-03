@@ -36,6 +36,17 @@ class Chip:
             return "1.8" if vmax < 2500 else ("5.0" if self.extra.get("vmin", 0) > 4000 else "3.3")
         return ""
 
+    def vcc_text(self):
+        """Tensão de alimentação esperada, p.ex. '3.3 V (2.7–3.6 V)'; '' se desconhecida."""
+        v = self.vcc
+        if not v:
+            return ""
+        s = f"{v} V"
+        vmin, vmax = self.extra.get("vmin"), self.extra.get("vmax")
+        if vmin and vmax:
+            s += f" ({vmin / 1000:g}–{vmax / 1000:g} V)"
+        return s
+
     def label(self):
         s = f"{self.vendor} {self.name}"
         sz = self.size

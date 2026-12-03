@@ -114,6 +114,10 @@ class SpiNorSim:
         self.buf = None
         self.pending = None
         self.counts = {"erase4k": 0, "erase64k": 0, "ce": 0, "pp": 0}
+        self.sfdp = b"SFDP\x06\x01\x01\xff"
+        self.id_glitches = []   # IDs falsos devolvidos nas próximas leituras do 9F
+        self.cur_id = jedec
+        self.read_noise = 0     # próximos N bytes de READ saem 0x00 (mau contato)
 
     def cs(self, level):
         if level == 1:  # CS desativado: executa comando pendente
@@ -139,7 +143,17 @@ class SpiNorSim:
         op = b[0]
         idx = len(b) - 1
         if op == 0x9F:
-            return self.jedec[idx - 1] if 1 <= idx <= len(self.jedec) else 0xFF
+            if self.id_glitches and idx == 1:
+                self.cur_id = self.id_glitches.pop(0)
+            elif idx == 1:
+                self.cur_id = self.jedec
+            return self.cur_id[idx - 1] if 1 <= idx <= len(self.cur_id) else 0xFF
+        if op == 0x5A:   # SFDP: 3 bytes de endereço + 1 dummy
+            k = idx - 5
+            return self.sfdp[k] if self.sfdp and 0 <= k < len(self.sfdp) else 0xFF
+        if op == 0x03 and self.read_noise and idx >= 4:
+            self.read_noise -= 1
+            return 0x00
         if op == 0x05:
             if idx >= 1:
                 v = self.sr | (1 if self.busy else 0) | (2 if self.wel else 0)

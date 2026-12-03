@@ -18,7 +18,7 @@ class USBError(IOError):
 
 
 LIBUSB_ERRORS = {
-    -1: "erro de I/O", -2: "parâmetro inválido", -3: ("acesso negado (no Windows: instale o driver WinUSB com o Zadig)" if IS_WINDOWS
+    -1: "erro de I/O", -2: "parâmetro inválido", -3: ("acesso negado (no Windows: instale o driver WinUSB com driver\\zadig.exe, na pasta do programa)" if IS_WINDOWS
          else "acesso negado (rode como root ou instale a regra udev)"),
     -4: "dispositivo desconectado", -5: ("não encontrado (no Windows: o CH341A precisa do driver WinUSB, veja README-windows.md)"
          if IS_WINDOWS else "não encontrado"), -6: "ocupado (outro programa usando o CH341?)",
@@ -71,7 +71,7 @@ class BulkDevice:
         self.h = L.libusb_open_device_with_vid_pid(self.ctx, vid, pid)
         if not self.h:
             L.libusb_exit(self.ctx)
-            hint = ("conectado? no Windows o CH341A precisa do driver WinUSB (Zadig), "
+            hint = ("conectado? no Windows o CH341A precisa do driver WinUSB (rode driver\\zadig.exe, na pasta do programa); "
                     "o driver CH341PAR da WCH não funciona com libusb" if IS_WINDOWS
                     else "conectado? permissão? (regra udev 99-ch341a.rules)")
             raise USBError(f"dispositivo {vid:04x}:{pid:04x} não encontrado ({hint})")

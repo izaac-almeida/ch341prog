@@ -15,12 +15,13 @@ Exemplos:
 import argparse
 import contextlib
 import os
+import signal
 import sys
 import time
 import zlib
 
-from . import __version__
-from .ch341 import CH341, CH341Error, I2C_SPEEDS
+from . import APP_NAME, __version__
+from .ch341 import CH341, CH341Error, I2C_SPEEDS, LOGIC_5V_NOTE
 from .chipdb import KINDS, ChipDB
 from .flashrom_backend import FlashromSpi
 from .paths import IS_WINDOWS, is_root
@@ -60,7 +61,7 @@ class Progress:
 
 
 def build_parser():
-    p = argparse.ArgumentParser(prog="ch341prog", description="Programador CH341A para Linux "
+    p = argparse.ArgumentParser(prog="ch341prog", description=f"{APP_NAME}: programador CH341A para Linux e Windows "
                                 "(SPI NOR, SPI EEPROM 25xxx, I2C 24Cxx, Microwire 93Cxx)",
                                 formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
     op = p.add_mutually_exclusive_group()
@@ -79,13 +80,14 @@ def build_parser():
     p.add_argument("-n", "--noverify", action="store_true", help="não verifica depois de gravar")
     p.add_argument("--erase-first", action="store_true",
                    help="SPI NOR: apaga o chip inteiro antes de gravar (em vez de só os setores alterados)")
-    p.add_argument("--force", action="store_true", help="aceita arquivo de tamanho diferente (preenche com 0xFF/corta)")
+    p.add_argument("--force", action="store_true", help="aceita arquivo de tamanho diferente (preenche com 0xFF/corta) e grava/apaga "
+                   "mesmo com leituras instáveis na detecção")
     p.add_argument("--speed", default="100k", choices=list(I2C_SPEEDS), help="clock I2C/stream (padrão 100k)")
     p.add_argument("--addr", default="0x50", help="endereço I2C de 7 bits (padrão 0x50)")
     p.add_argument("--mw-le", action="store_true", help="Microwire x16: salvar palavras little-endian")
     p.add_argument("--neo-xml", help="Import.xml alternativo do NeoProgrammer")
     p.add_argument("-q", "--quiet", action="store_true", help="sem barra de progresso")
-    p.add_argument("-V", "--version", action="version", version=f"ch341prog {__version__}")
+    p.add_argument("-V", "--version", action="version", version=f"{APP_NAME} (ch341prog) {__version__}")
     return p
 
 
@@ -151,13 +153,18 @@ def run(args, transport=None):
             print(f"Motor flashrom ({KINDS[kind]})")
         else:
             print(f"CH341A aberto ({KINDS[kind]}, clock {args.speed})")
+            print(LOGIC_5V_NOTE, file=sys.stderr)
         if args.scan:
             found = dev.i2c_scan()
             print("dispositivos I2C:", ", ".join(f"0x{a:02X}" for a in found) or "nenhum")
             return 0 if found else 1
 
         mem = FlashromSpi(chip, db) if use_flashrom else make_memory(dev, kind, chip, db, args)
+        if isinstance(mem, SpiNor):
+            mem.allow_unstable = args.force
         print("Encontrado:", mem.detect())
+        if mem.chip is not None:
+            print("Tensão do chip:", mem.chip.vcc_text() or "não informada")
         if kind == "spi" and mem.chip.vcc == "1.8":
             print("ATENÇÃO: chip de 1.8 V; use adaptador de 1.8 V (o CH341A padrão fornece 3.3 V)")
 
@@ -221,12 +228,26 @@ def run(args, transport=None):
     return 0
 
 
+def _signals_to_interrupt():
+    """SIGTERM/SIGHUP viram KeyboardInterrupt: o `with CH341()` fecha e solta os pinos."""
+    def handler(signum, _frame):
+        raise KeyboardInterrupt(signum)
+    for name in ("SIGTERM", "SIGHUP", "SIGBREAK"):
+        sig = getattr(signal, name, None)
+        if sig is not None:
+            try:
+                signal.signal(sig, handler)
+            except (ValueError, OSError):  # fora da thread principal
+                pass
+
+
 def main(argv=None, transport=None):
     # console do Windows (cp1252/cp850) não pode derrubar a CLI por causa de um caractere
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(errors="replace")
     args = build_parser().parse_args(argv)
+    _signals_to_interrupt()
     try:
         return run(args, transport)
     except KeyboardInterrupt:

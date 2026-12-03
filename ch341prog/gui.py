@@ -5,6 +5,7 @@ from __future__ import annotations
 import datetime
 import json
 import os
+import signal
 import sys
 import threading
 import time
@@ -22,7 +23,8 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Gdk", "4.0")
 from gi.repository import Gdk, Gio, GLib, GObject, Gtk  # noqa: E402
 
-from .ch341 import CH341, CH341Error, I2C_SPEEDS  # noqa: E402
+from . import APP_NAME  # noqa: E402
+from .ch341 import CH341, CH341Error, I2C_SPEEDS, LOGIC_5V_NOTE  # noqa: E402
 from .chipdb import KINDS, Chip, ChipDB  # noqa: E402
 from .memories import I2cEeprom, MemoryError_, Microwire, SpiEeprom, SpiNor  # noqa: E402
 from . import flashrom_backend  # noqa: E402
@@ -31,6 +33,7 @@ from .paths import config_dir, is_root  # noqa: E402
 from .usb import USBError  # noqa: E402
 
 APP_ID = "io.github.ch341prog"
+ICON_NAME = "ch341prog"
 AUTO_LABEL = "Auto (pelo JEDEC ID)"
 KIND_KEYS = list(KINDS.keys())
 SPEED_KEYS = list(I2C_SPEEDS.keys())
@@ -276,10 +279,10 @@ class _ProgressTracker:
 
 
 class CH341Window(Gtk.ApplicationWindow):
-    """Janela principal do CH341Prog."""
+    """Janela principal do CH341 PROGRAMMER."""
 
     def __init__(self, app: Gtk.Application):
-        super().__init__(application=app, title="CH341Prog")
+        super().__init__(application=app, title=APP_NAME)
         self.set_default_size(1040, 740)
 
         self.db = ChipDB()
@@ -305,6 +308,7 @@ class CH341Window(Gtk.ApplicationWindow):
             f"Banco carregado com {len(self.db.chips)} chips. "
             "Pronto — selecione o chip ou clique em Detectar."
         )
+        self._log(LOGIC_5V_NOTE)
 
     # ------------------------------------------------------------ CSS / UI
     def _current_engine(self) -> str:
@@ -368,9 +372,15 @@ class CH341Window(Gtk.ApplicationWindow):
         self.chip_dd.set_hexpand(True)
         self.chip_dd.connect("notify::selected", self._on_chip_changed)
 
-        self.vcc_warn_lbl = Gtk.Label(label="", xalign=0.0)
-        self.vcc_warn_lbl.add_css_class("warning-label")
-        self.vcc_warn_lbl.set_visible(False)
+        vcc_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+        vcc_title = Gtk.Label(label="Tensão do chip:", xalign=1.0)
+        self.vcc_warn_lbl = Gtk.Label(label="—", xalign=0.0)
+        self.vcc_warn_lbl.set_tooltip_text(
+            "Tensão de alimentação esperada pelo chip, segundo o banco de dados.\n"
+            "O CH341A não mede tensão: confira o jumper (3.3/5 V) ou o adaptador 1.8 V."
+        )
+        vcc_box.append(vcc_title)
+        vcc_box.append(self.vcc_warn_lbl)
 
         top_grid.attach(kind_lbl, 0, 0, 1, 1)
         top_grid.attach(self.kind_dd, 1, 0, 1, 1)
@@ -380,7 +390,7 @@ class CH341Window(Gtk.ApplicationWindow):
 
         top_grid.attach(chip_lbl, 0, 1, 1, 1)
         top_grid.attach(self.chip_dd, 1, 1, 3, 1)
-        top_grid.attach(self.vcc_warn_lbl, 4, 1, 1, 1)
+        top_grid.attach(vcc_box, 4, 1, 1, 1)
 
         # ---- 2. Botões de ação ----
         btn_bar = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
@@ -811,12 +821,29 @@ class CH341Window(Gtk.ApplicationWindow):
 
     def _update_vcc_warning(self) -> None:
         chip = self._current_chip()
-        if chip is not None and chip.vcc == "1.8":
-            self.vcc_warn_lbl.set_text("ATENÇÃO: 1.8V!")
-            self.vcc_warn_lbl.set_visible(True)
+        suffix = ""
+        if chip is None and self._current_kind() == "spi":
+            # modo Auto: mostra o último chip detectado, se houver
+            chip = getattr(self, "_last_detected_chip", None)
+            if chip is not None and chip.kind == "spi":
+                suffix = " (detectado)"
+            else:
+                chip = None
+        lbl = self.vcc_warn_lbl
+        lbl.remove_css_class("warning-label")
+        lbl.remove_css_class("dim-label")
+        if chip is None:
+            lbl.set_text("detecte o chip" if self._current_kind() == "spi" else "—")
+            lbl.add_css_class("dim-label")
+        elif not chip.vcc_text():
+            lbl.set_text("não informada" + suffix)
+            lbl.add_css_class("dim-label")
         else:
-            self.vcc_warn_lbl.set_text("")
-            self.vcc_warn_lbl.set_visible(False)
+            text = chip.vcc_text() + suffix
+            if chip.vcc == "1.8":
+                text = "⚠ " + text + " — use adaptador 1.8 V!"
+                lbl.add_css_class("warning-label")
+            lbl.set_text(text)
 
     def _update_options_sensitivity(self) -> None:
         kind = self._current_kind()
@@ -837,7 +864,7 @@ class CH341Window(Gtk.ApplicationWindow):
     def _update_title_and_summary(self) -> None:
         buf = self.hex_model.buffer
         if not buf:
-            self.set_title("CH341Prog — Sem dados")
+            self.set_title(f"{APP_NAME} — Sem dados")
             self.buffer_info_lbl.set_text("Buffer vazio")
             return
         crc = zlib.crc32(buf) & 0xFFFFFFFF
@@ -845,7 +872,7 @@ class CH341Window(Gtk.ApplicationWindow):
         mod = "*" if self._modified else ""
         sz_txt = f"{_fmt_size(len(buf))} ({len(buf)} B)"
         summary = f"{name}{mod} — {sz_txt} — CRC32: {crc:08X}"
-        self.set_title(f"CH341Prog — {summary}")
+        self.set_title(f"{APP_NAME} — {summary}")
         self.buffer_info_lbl.set_text(f"Buffer: {summary}")
 
     def _set_buffer(
@@ -1034,6 +1061,7 @@ class CH341Window(Gtk.ApplicationWindow):
         def done(res):
             info, chip, _size = res
             self._last_detected_chip = chip
+            self._update_vcc_warning()
             self._show_info("Chip detectado", info)
 
         self._run_op("Detectar", work, done)
@@ -1049,6 +1077,7 @@ class CH341Window(Gtk.ApplicationWindow):
         def done(res):
             data, chip, size, elapsed = res
             self._last_detected_chip = chip
+            self._update_vcc_warning()
             label = f"[chip {chip.name}]" if chip is not None else "[leitura do chip]"
             self._set_buffer(data, label, modified=False)
             crc = zlib.crc32(data) & 0xFFFFFFFF
@@ -1098,6 +1127,7 @@ class CH341Window(Gtk.ApplicationWindow):
             def done(res):
                 detected_chip, elapsed = res
                 self._last_detected_chip = detected_chip
+                self._update_vcc_warning()
                 self._log(f"Chip apagado com sucesso em {elapsed:.2f} s.")
                 self._show_info("Apagar", f"Chip apagado com sucesso em {elapsed:.2f} s.")
 
@@ -1175,6 +1205,7 @@ class CH341Window(Gtk.ApplicationWindow):
             def done(res):
                 detected_chip, diffs, t_write, t_total = res
                 self._last_detected_chip = detected_chip
+                self._update_vcc_warning()
                 if not diffs:
                     msg = (
                         f"Gravação ({t_write:.2f} s) e verificação concluídas com sucesso "
@@ -1216,6 +1247,7 @@ class CH341Window(Gtk.ApplicationWindow):
         def done(res):
             detected_chip, diffs, elapsed = res
             self._last_detected_chip = detected_chip
+            self._update_vcc_warning()
             if not diffs:
                 msg = f"Verificação OK ({elapsed:.2f} s): conteúdo idêntico ao buffer."
                 self._log(msg)
@@ -1240,6 +1272,7 @@ class CH341Window(Gtk.ApplicationWindow):
         def done(res):
             detected_chip, is_blank, elapsed = res
             self._last_detected_chip = detected_chip
+            self._update_vcc_warning()
             if is_blank:
                 msg = f"Chip vazio (todos os bytes são 0xFF) — checado em {elapsed:.2f} s."
                 self._log(msg)
@@ -1354,10 +1387,30 @@ class CH341Window(Gtk.ApplicationWindow):
 
 
 class CH341App(Gtk.Application):
-    """Aplicação GTK4 do CH341Prog."""
+    """Aplicação GTK4 do CH341 PROGRAMMER."""
 
     def __init__(self):
         super().__init__(application_id=APP_ID)
+        GLib.set_application_name(APP_NAME)
+
+    def do_startup(self) -> None:
+        Gtk.Application.do_startup(self)
+        # Ícone da janela: ch341prog/data/ch341prog.png (procurado sem tema)
+        display = Gdk.Display.get_default()
+        if display is not None:
+            theme = Gtk.IconTheme.get_for_display(display)
+            theme.add_search_path(str(Path(__file__).resolve().parent / "data"))
+            if theme.has_icon(ICON_NAME):
+                Gtk.Window.set_default_icon_name(ICON_NAME)
+
+        # SIGTERM/SIGHUP/SIGINT: sai pelo laço do GTK para o atexit soltar os pinos
+        if hasattr(GLib, "unix_signal_add"):
+            for sig in (signal.SIGTERM, signal.SIGHUP, signal.SIGINT):
+                GLib.unix_signal_add(GLib.PRIORITY_DEFAULT, sig, self._on_signal)
+
+    def _on_signal(self) -> bool:
+        self.quit()
+        return GLib.SOURCE_REMOVE
 
     def do_activate(self) -> None:
         win = self.get_active_window()

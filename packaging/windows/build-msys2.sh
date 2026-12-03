@@ -24,10 +24,10 @@ if [[ "${MSYSTEM:-}" != "UCRT64" ]]; then
 fi
 
 # 2. Verifica os binários vendorizados esperados antes de iniciar o build
-for bin in libusb-1.0.dll flashrom.exe; do
+for bin in libusb-1.0.dll flashrom.exe zadig.exe zadig.ini; do
     if [[ ! -f "$VENDOR_DIR/$bin" ]]; then
         echo "ERRO: arquivo obrigatório não encontrado: $VENDOR_DIR/$bin" >&2
-        echo "Coloque libusb-1.0.dll (x64) e flashrom.exe (x64) em packaging/windows/vendor/." >&2
+        echo "Coloque libusb-1.0.dll (x64), flashrom.exe (x64) e zadig.exe em packaging/windows/vendor/." >&2
         exit 1
     fi
 done

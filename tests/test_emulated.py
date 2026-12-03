@@ -45,6 +45,60 @@ class TestSpiNor(unittest.TestCase):
         with self.assertRaises(MemoryError_):
             SpiNor(self.dev, chipdb=DB).detect()
 
+    def test_detect_sfdp_and_consensus(self):
+        m = SpiNor(self.dev, chipdb=DB)
+        txt = m.detect()
+        self.assertTrue(m.sfdp)
+        self.assertIn("SFDP=sim", txt)
+        self.assertEqual(m.warnings, [])
+
+    def test_detect_isolated_glitch(self):
+        # um ID falso isolado (o 20C6BD visto no hardware) não derruba a detecção
+        self.sim.id_glitches = [b"\x20\xC6\xBD"]
+        m = SpiNor(self.dev, chipdb=DB)
+        txt = m.detect()
+        self.assertIn("W25Q32", txt)
+        self.assertIn("oscilou", txt)
+
+    def test_detect_unstable_id(self):
+        self.sim.id_glitches = [b"\x20\xC6\xBD", b"\x12\x34\x56", b"\xAB\xCD\xEF"]
+        with self.assertRaisesRegex(MemoryError_, "instável"):
+            SpiNor(self.dev, chipdb=DB).detect()
+
+    def test_detect_partial_ff_rejected(self):
+        # FFFFFF/000000 não contam como voto
+        self.sim.id_glitches = [b"\xff\xff\xff", b"\x00\x00\x00", b"\xff\xff\xff"]
+        with self.assertRaises(MemoryError_):
+            SpiNor(self.dev, chipdb=DB).detect()
+
+    def test_contact_check_blocks_write(self):
+        self.sim.read_noise = 10
+        m = SpiNor(self.dev, chipdb=DB)
+        self.assertIn("diferiram", m.detect())
+        self.assertTrue(m.unstable)
+        with self.assertRaisesRegex(MemoryError_, "bloqueado"):
+            m.erase()
+        with self.assertRaisesRegex(MemoryError_, "bloqueado"):
+            m.write(b"\x00" * m.size)
+        self.assertEqual(self.sim.counts["ce"], 0)
+        m.allow_unstable = True
+        m.erase()
+        self.assertEqual(self.sim.counts["ce"], 1)
+
+    def test_pins_hiz_after_close(self):
+        self.assertEqual(self.fake.dir, 0x3F)
+        self.dev.close()
+        self.assertEqual(self.fake.dir, 0x00)
+        self.dev.close()   # idempotente
+
+    def test_release_all(self):
+        from ch341prog.ch341 import release_all
+        fake = FakeCH341(spi=SpiNorSim())
+        CH341(fake)
+        self.assertEqual(fake.dir, 0x3F)
+        release_all()
+        self.assertEqual(fake.dir, 0x00)
+
     def test_read_unaligned(self):
         self.sim.mem[:] = rbytes(self.sim.size)
         m = SpiNor(self.dev, chipdb=DB)

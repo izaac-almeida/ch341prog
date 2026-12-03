@@ -143,7 +143,11 @@ function Find-IsccExecutable {
 $currentStep = "init"
 $exitCode = 1
 
-Start-Transcript -Path $LogPath -Force | Out-Null
+# O painel (show-progress.ps1) pode estar lendo o build.log no mesmo instante: tenta algumas vezes.
+for ($try = 1; ; $try++) {
+    try { Start-Transcript -Path $LogPath -Force -ErrorAction Stop | Out-Null; break }
+    catch { if ($try -ge 10) { throw }; Start-Sleep -Milliseconds 500 }
+}
 
 try {
     Write-Host "==> Iniciando build do ch341prog na VM Windows"

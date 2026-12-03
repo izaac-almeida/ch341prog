@@ -20,6 +20,7 @@ import PyInstaller
 SPEC_DIR = Path(SPECPATH).resolve()  # noqa: F821 (injetado pelo PyInstaller)
 ROOT_DIR = SPEC_DIR.parent.parent
 VENDOR_DIR = SPEC_DIR / "vendor"
+APP_ICON = SPEC_DIR.parent / "icons" / "ch341prog.ico"
 DATA_DIR = ROOT_DIR / "ch341prog" / "data"
 
 # No Python do MSYS2 UCRT64, sys.prefix já é o caminho nativo Windows (ex.: C:\msys64\ucrt64).
@@ -42,11 +43,22 @@ for filename in REQUIRED_VENDOR_BINARIES:
         )
     vendor_binaries.append((str(src), "."))
 
+# Zadig (instalador do driver WinUSB) vai para driver/ como dado, sem análise de
+# dependências do PyInstaller: é um executável independente (x86, UPX, assinado).
+DRIVER_FILES = ("zadig.exe", "zadig.ini", "COPYING.zadig-GPL-3.0")
+driver_datas: list[tuple[str, str]] = []
+for filename in DRIVER_FILES:
+    src = VENDOR_DIR / filename
+    if not src.is_file():
+        raise FileNotFoundError(f"Arquivo do Zadig ausente: {src}")
+    driver_datas.append((str(src), "driver"))
+
 # ---------------------------------------------------------------------------
 # 2. Dados do pacote ch341prog/data/*
 # ---------------------------------------------------------------------------
 REQUIRED_DATA_FILES = (
     "flashrom_spi.json",
+    "ch341prog.png",  # ícone da janela GTK
 )
 # neo_import.xml (banco do NeoProgrammer) não tem licença conhecida: fica fora do
 # repositório e só entra no bundle de builds pessoais com CH341PROG_INCLUDE_NEO=1.
@@ -177,7 +189,7 @@ a_gui = Analysis(  # noqa: F821
     [str(SPEC_DIR / "entry_gui.py")],
     pathex=[str(ROOT_DIR)],
     binaries=vendor_binaries + gui_extra_binaries,
-    datas=package_datas + gui_extra_datas,
+    datas=package_datas + gui_extra_datas + driver_datas,
     hiddenimports=GUI_HIDDEN_IMPORTS,
     hookspath=[],
     hooksconfig=GI_HOOKS_CONFIG,
@@ -241,6 +253,7 @@ exe_gui = EXE(  # noqa: F821
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
+    icon=str(APP_ICON),
     **_EXE_EXTRA,
 )
 
@@ -260,6 +273,7 @@ exe_cli = EXE(  # noqa: F821
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
+    icon=str(APP_ICON),
     **_EXE_EXTRA,
 )
 

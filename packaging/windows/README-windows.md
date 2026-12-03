@@ -1,4 +1,4 @@
-# ch341prog no Windows 10/11 (x64)
+# CH341 PROGRAMMER no Windows 10/11 (x64)
 
 Este documento descreve a arquitetura de empacotamento para Windows x64, como compilar os executáveis (`ch341prog-gui.exe` e `ch341prog.exe`) e o instalador, e **como configurar o driver USB (WinUSB)** para o programador CH341A funcionar no Windows.
 
@@ -85,7 +85,7 @@ Antes de compilar, garanta que os binários x64 abaixo existam em `packaging/win
      ```powershell
      "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" packaging\windows\installer.iss
      ```
-   - O instalador será gerado em `dist\ch341prog-0.1.0-setup-x64.exe` (você pode sobrescrever a versão com `/DAppVersion=X.Y.Z`).
+   - O instalador será gerado em `dist\ch341prog-0.2.0-setup-x64.exe` (você pode sobrescrever a versão com `/DAppVersion=X.Y.Z`).
 
 ### Opção B — Build automático no GitHub Actions
 
@@ -164,8 +164,8 @@ No Windows, o CH341A só é acessível pela `libusb-1.0.dll` — e **o `flashrom
 ### Passo a passo: instalar o driver WinUSB com o Zadig
 
 1. Conecte o CH341A na porta USB (jumper em modo programador, pinos 1-2).
-2. Baixe o [Zadig](https://zadig.akeo.ie/) e execute-o como **Administrador**.
-3. No menu superior do Zadig, clique em **Options → List All Devices**.
+2. Abra o [Zadig](https://zadig.akeo.ie/) **que já vem no pacote**, em `driver\zadig.exe`. No instalador, use o atalho do menu Iniciar **CH341 PROGRAMMER → Instalar driver USB (Zadig)** ou marque a opção na última tela. Ele pede elevação (UAC) sozinho.
+3. O `driver\zadig.ini` já deixa **Options → List All Devices** marcado e o WinUSB pré-selecionado. Se você abrir outro Zadig, marque essa opção à mão.
 4. Na lista suspensa, selecione **`USB-EPP/I2C... CH341A`** (ou dispositivo correspondente com **USB ID `1A86` `5512`**).
    - **Confira sempre o USB ID (`1A86` / `5512`)** antes de clicar, para não substituir o driver de outro periférico USB!
 5. À direita da seta verde (campo *Driver*), selecione **`WinUSB`**.
