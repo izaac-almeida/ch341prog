@@ -15,6 +15,7 @@ progress(fase, feito, total) é chamado periodicamente.
 import time
 
 from .ch341 import CH341Error
+from .i18n import _
 
 
 class MemoryError_(CH341Error):
@@ -41,17 +42,17 @@ class Memory:
 
     def verify(self, data, progress=_noprog):
         data = self._fit(data)
-        got = self.read(lambda ph, d, t: progress("verificando", d, t))
+        got = self.read(lambda ph, d, t: progress(_("verificando"), d, t))
         return _diff(got, data)
 
     def blank_check(self, progress=_noprog):
-        got = self.read(lambda ph, d, t: progress("verificando vazio", d, t))
+        got = self.read(lambda ph, d, t: progress(_("verificando vazio"), d, t))
         return got.count(self.blank) == len(got)
 
     def _fit(self, data):
         data = bytes(data)
         if len(data) != self.size:
-            raise MemoryError_(f"arquivo tem {len(data)} bytes, o chip tem {self.size}")
+            raise MemoryError_(_("arquivo tem {n} bytes, o chip tem {size}").format(n=len(data), size=self.size))
         return data
 
 
@@ -100,7 +101,7 @@ class SpiNor(Memory):
             if not sr & 1:
                 return sr
             if time.monotonic() - t0 > timeout:
-                raise MemoryError_(f"timeout esperando o chip (SR=0x{sr:02X})")
+                raise MemoryError_(_("timeout esperando o chip (SR=0x{sr:02X})").format(sr=sr))
             if poll:
                 time.sleep(poll)
 
@@ -142,15 +143,15 @@ class SpiNor(Memory):
         jid, votes, reads = self._vote_id()
         seen = ", ".join(r.hex().upper() for r in reads)
         if votes == 0:
-            raise MemoryError_(f"nenhum chip SPI respondeu (ID {jid.hex().upper()}): confira o encaixe, "
-                               "a orientação do pino 1 e a tensão")
+            raise MemoryError_(_("nenhum chip SPI respondeu (ID {id}): confira o encaixe, "
+                                 "a orientação do pino 1 e a tensão").format(id=jid.hex().upper()))
         if votes < self.ID_MIN_VOTES:
-            raise MemoryError_(f"JEDEC ID instável ({seen}): mau contato no soquete/garra, "
-                               "fio solto ou nível lógico incompatível (CH341A em 5 V?)")
+            raise MemoryError_(_("JEDEC ID instável ({seen}): mau contato no soquete/garra, "
+                                 "fio solto ou nível lógico incompatível (CH341A em 5 V?)").format(seen=seen))
         warnings = []
         if votes < self.ID_READS:
-            warnings.append(f"ID oscilou em {self.ID_READS - votes} de {self.ID_READS} leituras "
-                            f"({seen}): contato ruim?")
+            warnings.append(_("ID oscilou em {bad} de {total} leituras ({seen}): contato ruim?").format(
+                bad=self.ID_READS - votes, total=self.ID_READS, seen=seen))
         hexid = jid.hex().upper()
         matches = self.db.by_id(hexid, "spi") if self.db else []
         if self.chip is None:
@@ -163,29 +164,29 @@ class SpiNor(Memory):
                     self.chip = Chip(f"Desconhecido_{hexid}", "?", "spi", 1 << jid[2], 256, hexid,
                                      {"guess": True})
                 else:
-                    raise MemoryError_(f"ID {hexid} não está no banco e o tamanho não pôde ser deduzido; "
-                                       "escolha o chip manualmente com -c")
+                    raise MemoryError_(_("ID {id} não está no banco e o tamanho não pôde ser deduzido; "
+                                         "escolha o chip manualmente com -c").format(id=hexid))
             self.size = self.chip.size
             self.page = self.chip.page or 256
             self.erasers = set(self.chip.extra.get("erase", []))
         elif self.chip.id and self.chip.id.upper() != hexid:
-            raise MemoryError_(f"chip selecionado {self.chip.name} tem ID {self.chip.id}, "
-                               f"mas o chip no soquete respondeu {hexid}")
+            raise MemoryError_(_("chip selecionado {name} tem ID {expected}, mas o chip no soquete respondeu {got}").format(
+                name=self.chip.name, expected=self.chip.id, got=hexid))
         sr = self.status()
         self.sfdp = self.read_sfdp(0, 4) == b"SFDP"
         txt = (f'{self.chip.vendor} "{self.chip.name}" ({self.size // 1024} KiB, SPI NOR) ID {hexid} '
-               f'SR=0x{sr:02X} SFDP={"sim" if self.sfdp else "não"}')
+               f'SR=0x{sr:02X} SFDP={_("sim") if self.sfdp else _("não")}')
         if self.chip.extra.get("guess"):
-            txt += "  [tamanho deduzido do ID, chip fora do banco]"
+            txt += "  " + _("[tamanho deduzido do ID, chip fora do banco]")
             if not self.sfdp:
-                warnings.append("chip fora do banco e sem assinatura SFDP: o ID pode ser falso")
+                warnings.append(_("chip fora do banco e sem assinatura SFDP: o ID pode ser falso"))
         warnings += self._contact_check()
         others = [c.name for c in matches[1:]]
         if others:
-            txt += "\n  mesmo ID: " + ", ".join(others[:8])
+            txt += "\n  " + _("mesmo ID:") + " " + ", ".join(others[:8])
         self.warnings = warnings
         for w in warnings:
-            txt += "\n  ATENÇÃO: " + w
+            txt += "\n  " + _("ATENÇÃO:") + " " + w
         return txt
 
     def _contact_check(self):
@@ -198,8 +199,8 @@ class SpiNor(Memory):
         if not self.unstable:
             return []
         bad = sum(x != y for x, y in zip(a, b))
-        return [f"duas leituras dos primeiros {n} bytes diferiram em {bad} bytes: "
-                "contato ou nível lógico instável, não confie em leitura/gravação"]
+        return [_("duas leituras dos primeiros {n} bytes diferiram em {bad} bytes: "
+                  "contato ou nível lógico instável, não confie em leitura/gravação").format(n=n, bad=bad)]
 
     def _need_chip(self):
         if not self.size:
@@ -207,8 +208,8 @@ class SpiNor(Memory):
 
     def _need_stable(self):
         if self.unstable and not self.allow_unstable:
-            raise MemoryError_("leituras instáveis na detecção: gravar/apagar bloqueado. Ajuste a "
-                               "garra/soquete e detecte de novo (na CLI, --force ignora)")
+            raise MemoryError_(_("leituras instáveis na detecção: gravar/apagar bloqueado. Ajuste a "
+                                 "garra/soquete e detecte de novo (na CLI, --force ignora)"))
 
     # ---------------------------------------------------- proteção
     def unprotect(self):
@@ -220,8 +221,8 @@ class SpiNor(Memory):
             self.wait_ready(2)
             sr2 = self.status()
             if sr2 & 0x1C:
-                raise MemoryError_(f"chip continua protegido (SR=0x{sr2:02X}); "
-                                   "pino WP# pode estar em 0 ou proteção OTP")
+                raise MemoryError_(_("chip continua protegido (SR=0x{sr:02X}); "
+                                     "pino WP# pode estar em 0 ou proteção OTP").format(sr=sr2))
             return sr
         return None
 
@@ -240,7 +241,7 @@ class SpiNor(Memory):
                     first = False
                 else:
                     out += self.dev.spi(b"", n, begin=False, end=False)
-                progress("lendo", len(out), length)
+                progress(_("lendo"), len(out), length)
             self.dev.release()
         finally:
             self.dev.release()
@@ -252,12 +253,12 @@ class SpiNor(Memory):
         self._need_chip()
         self._need_stable()
         self.unprotect()
-        progress("apagando chip", 0, 1)
+        progress(_("apagando chip"), 0, 1)
         self.wren()
         self.cmd(self.CE)
         # chip erase leva de segundos a minutos (W25Q128: ~40 s; 256 Mbit: ~2 min)
         self.wait_ready(timeout=600, poll=0.05)
-        progress("apagando chip", 1, 1)
+        progress(_("apagando chip"), 1, 1)
 
     def erase_block(self, addr, size):
         op = {4096: self.SE_4K, 32768: self.BE_32K, 65536: self.BE_64K}[size]
@@ -287,7 +288,7 @@ class SpiNor(Memory):
             self.erase(progress)
             current = b"\xff" * self.size
         elif current is None:
-            current = self.read(lambda ph, d, t: progress("lendo conteúdo atual", d, t))
+            current = self.read(lambda ph, d, t: progress(_("lendo conteúdo atual"), d, t))
 
         sector = 4096 if (not self.erasers or "20" in self.erasers) else 65536
         has_64k = not self.erasers or "D8" in self.erasers
@@ -310,7 +311,7 @@ class SpiNor(Memory):
                 old = current[a:a + blk]
                 new = data[a:a + blk]
                 if self._needs_erase(current, data, a, blk):
-                    progress("apagando", done, total)
+                    progress(_("apagando"), done, total)
                     self.erase_block(a, blk)
                     old = b"\xff" * blk
                 for p in range(0, blk, self.page):
@@ -319,9 +320,9 @@ class SpiNor(Memory):
                         self.program(a + p, chunk)
                     done += len(chunk)
                     if p % 4096 == 0:
-                        progress("gravando", done, total)
+                        progress(_("gravando"), done, total)
                 i += blk // sector
-            progress("gravando", total, total)
+            progress(_("gravando"), total, total)
         finally:
             self.dev.release()
             self._exit_4b()
@@ -365,7 +366,7 @@ class SpiEeprom(Memory):
         sr = self.status()
         probe = self.dev.spi(self._op(0x03, 0), 4)
         if sr == 0xFF and probe == b"\xff" * 4:
-            raise MemoryError_("SPI EEPROM não respondeu (SR=0xFF); confira encaixe/orientação")
+            raise MemoryError_(_("SPI EEPROM não respondeu (SR=0xFF); confira encaixe/orientação"))
         return f'{self.chip.vendor} "{self.chip.name}" ({self.size} bytes, SPI EEPROM) SR=0x{sr:02X}'
 
     def read(self, progress=_noprog):
@@ -374,7 +375,7 @@ class SpiEeprom(Memory):
             # 25040: duas metades por causa do A8 no opcode
             for half in range(0, self.size, 256):
                 out += self.dev.spi(self._op(0x03, half), min(256, self.size - half))
-                progress("lendo", len(out), self.size)
+                progress(_("lendo"), len(out), self.size)
             return bytes(out)
         first = True
         while len(out) < self.size:
@@ -384,7 +385,7 @@ class SpiEeprom(Memory):
                 first = False
             else:
                 out += self.dev.spi(b"", n, begin=False, end=False)
-            progress("lendo", len(out), self.size)
+            progress(_("lendo"), len(out), self.size)
         self.dev.release()
         return bytes(out)
 
@@ -396,7 +397,7 @@ class SpiEeprom(Memory):
         while self.status() & 1:
             polls += 1
             if polls >= min_polls and time.monotonic() - t0 > timeout:
-                raise MemoryError_("timeout no ciclo de gravação da EEPROM")
+                raise MemoryError_(_("timeout no ciclo de gravação da EEPROM"))
 
     def write(self, data, progress=_noprog, erase_first=False, current=None):
         data = self._fit(data)
@@ -411,12 +412,12 @@ class SpiEeprom(Memory):
             self.dev.spi(b"\x06")
             self.dev.spi(self._op(0x02, a) + chunk)
             self._wait()
-            progress("gravando", a + len(chunk), self.size)
-        progress("gravando", self.size, self.size)
+            progress(_("gravando"), a + len(chunk), self.size)
+        progress(_("gravando"), self.size, self.size)
 
     def erase(self, progress=_noprog):
         # EEPROM não tem comando de apagar: grava tudo com 0xFF
-        self.write(b"\xff" * self.size, lambda ph, d, t: progress("apagando", d, t))
+        self.write(b"\xff" * self.size, lambda ph, d, t: progress(_("apagando"), d, t))
 
 
 # ======================================================================
@@ -456,13 +457,13 @@ class I2cEeprom(Memory):
     def detect(self):
         found = [a for a in range(0x50, 0x58) if self.dev.i2c_ack(a)]
         if not found:
-            raise MemoryError_("nenhuma EEPROM I2C respondeu em 0x50..0x57; confira encaixe, "
-                               "pull-ups e se o chip está no lado I2C do soquete (24xx)")
+            raise MemoryError_(_("nenhuma EEPROM I2C respondeu em 0x50..0x57; confira encaixe, "
+                                 "pull-ups e se o chip está no lado I2C do soquete (24xx)"))
         if self.base not in found:
-            raise MemoryError_(f"nada em 0x{self.base:02X}; responderam: "
-                               + ", ".join(f"0x{a:02X}" for a in found))
+            raise MemoryError_(_("nada em 0x{addr:02X}; responderam: {found}").format(
+                addr=self.base, found=", ".join(f"0x{a:02X}" for a in found)))
         return (f'{self.chip.vendor} "{self.chip.name}" ({self.size} bytes, I2C) '
-                f'responde em ' + ", ".join(f"0x{a:02X}" for a in found))
+                + _("responde em {addrs}").format(addrs=", ".join(f"0x{a:02X}" for a in found)))
 
     def read(self, progress=_noprog):
         out = bytearray()
@@ -470,7 +471,7 @@ class I2cEeprom(Memory):
             n = min(self.block, self.size - b)
             d = self._dev(b)
             if not self.dev.i2c_ack(d):
-                raise MemoryError_(f"EEPROM não respondeu em 0x{d:02X}")
+                raise MemoryError_(_("EEPROM não respondeu em 0x{addr:02X}").format(addr=d))
             ops = [("start",), ("write", bytes([d << 1]) + self._abytes(b)),
                    ("start",), ("write", bytes([(d << 1) | 1]))]
             self.dev.i2c(ops)
@@ -478,17 +479,17 @@ class I2cEeprom(Memory):
             while len(got) < n - 1:
                 k = min(512, n - 1 - len(got))
                 got += self.dev.i2c([("read", k)])
-                progress("lendo", len(out) + len(got), self.size)
+                progress(_("lendo"), len(out) + len(got), self.size)
             got += self.dev.i2c([("read_last",), ("stop",)])
             out += got
-            progress("lendo", len(out), self.size)
+            progress(_("lendo"), len(out), self.size)
         return bytes(out)
 
     def _wait_ack(self, d):
         t0 = time.monotonic()
         while not self.dev.i2c_ack(d):
             if time.monotonic() - t0 > 0.05:
-                raise MemoryError_(f"EEPROM não voltou após gravação (0x{d:02X})")
+                raise MemoryError_(_("EEPROM não voltou após gravação (0x{addr:02X})").format(addr=d))
 
     def write(self, data, progress=_noprog, erase_first=False, current=None):
         data = self._fit(data)
@@ -499,11 +500,11 @@ class I2cEeprom(Memory):
             d = self._dev(a)
             self.dev.i2c([("start",), ("write", bytes([d << 1]) + self._abytes(a) + chunk), ("stop",)])
             self._wait_ack(d)
-            progress("gravando", a + len(chunk), self.size)
-        progress("gravando", self.size, self.size)
+            progress(_("gravando"), a + len(chunk), self.size)
+        progress(_("gravando"), self.size, self.size)
 
     def erase(self, progress=_noprog):
-        self.write(b"\xff" * self.size, lambda ph, d, t: progress("apagando", d, t))
+        self.write(b"\xff" * self.size, lambda ph, d, t: progress(_("apagando"), d, t))
 
 
 # ======================================================================
@@ -547,7 +548,7 @@ class Microwire(Memory):
             if r[0] & 1:
                 return
             if time.monotonic() - t0 > timeout:
-                raise MemoryError_("93Cxx não ficou pronto (DO travado em 0): confira o adaptador")
+                raise MemoryError_(_("93Cxx não ficou pronto (DO travado em 0): confira o adaptador"))
 
     def _begin(self):
         self.dev.cs_mode(active_high=True)
@@ -562,7 +563,8 @@ class Microwire(Memory):
         finally:
             self._end()
         return (f'{self.chip.vendor} "{self.chip.name}" ({self.size} bytes, Microwire x{self.org}) '
-                f'primeiros bytes: {d.hex(" ")}  (Microwire não tem ID; confira se não veio tudo FF/00)')
+                + _("primeiros bytes: {data}  (Microwire não tem ID; confira se não veio tudo FF/00)").format(
+                    data=d.hex(" ")))
 
     def _read_raw(self, word_addr, nbytes):
         cmd = [1, 1, 0] + self._bits(word_addr, self.abits)
@@ -575,7 +577,7 @@ class Microwire(Memory):
         rbits = "".join(f"{b:08b}" for b in rx)
         dummy = pad + len(cmd)
         if rbits[dummy] != "0":
-            raise MemoryError_("bit dummy não veio em 0: chip ausente ou adaptador errado")
+            raise MemoryError_(_("bit dummy não veio em 0: chip ausente ou adaptador errado"))
         data = rbits[dummy + 1: dummy + 1 + nbytes * 8]
         out = bytes(int(data[i:i + 8], 2) for i in range(0, len(data), 8))
         return self._swap(out)
@@ -592,7 +594,7 @@ class Microwire(Memory):
             out = self._read_raw(0, self.size)
         finally:
             self._end()
-        progress("lendo", self.size, self.size)
+        progress(_("lendo"), self.size, self.size)
         return out
 
     def write(self, data, progress=_noprog, erase_first=False, current=None):
@@ -607,11 +609,11 @@ class Microwire(Memory):
                 self._cmd(0b01, i // self.wbytes, self._bits(int.from_bytes(w, "big"), self.org))
                 self._wait_ready()
                 if i % 64 == 0:
-                    progress("gravando", i, self.size)
+                    progress(_("gravando"), i, self.size)
             self._special(0b00)  # EWDS
         finally:
             self._end()
-        progress("gravando", self.size, self.size)
+        progress(_("gravando"), self.size, self.size)
 
     def erase(self, progress=_noprog):
         self._begin()
@@ -622,4 +624,4 @@ class Microwire(Memory):
             self._special(0b00)  # EWDS
         finally:
             self._end()
-        progress("apagando", 1, 1)
+        progress(_("apagando"), 1, 1)

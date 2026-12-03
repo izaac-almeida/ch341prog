@@ -59,6 +59,8 @@ for filename in DRIVER_FILES:
 REQUIRED_DATA_FILES = (
     "flashrom_spi.json",
     "ch341prog.png",  # ícone da janela GTK
+    "en_core.json",   # tradução em inglês: CLI e núcleo
+    "en_gui.json",    # tradução em inglês: interface gráfica
 )
 # neo_import.xml (banco do NeoProgrammer) não tem licença conhecida: fica fora do
 # repositório e só entra no bundle de builds pessoais com CH341PROG_INCLUDE_NEO=1.

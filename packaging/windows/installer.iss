@@ -8,7 +8,7 @@
 ;   ISCC.exe /DAppVersion=0.2.0 packaging\windows\installer.iss
 
 #ifndef AppVersion
-  #define AppVersion "0.2.0"
+  #define AppVersion "0.3.0"
 #endif
 
 #ifndef DistDir
@@ -55,22 +55,98 @@ UninstallDisplayIcon={app}\{#AppGuiExe}
 Name: "brazilianportuguese"; MessagesFile: "compiler:Languages\BrazilianPortuguese.isl"
 Name: "english"; MessagesFile: "compiler:Default.isl"
 
+[CustomMessages]
+brazilianportuguese.TaskDesktopIcon=Criar atalho na Área de Trabalho (GUI)
+english.TaskDesktopIcon=Create a desktop shortcut (GUI)
+
+brazilianportuguese.GroupAdditionalIcons=Atalhos adicionais:
+english.GroupAdditionalIcons=Additional shortcuts:
+
+brazilianportuguese.TaskAddToPath=Adicionar pasta de instalação ao PATH (permite usar 'ch341prog' no terminal)
+english.TaskAddToPath=Add installation folder to PATH (allows running 'ch341prog' in the terminal)
+
+brazilianportuguese.GroupSystemIntegration=Integração com o sistema:
+english.GroupSystemIntegration=System integration:
+
+brazilianportuguese.IconGuiComment=Programador CH341A (Interface Gráfica)
+english.IconGuiComment=CH341A Programmer (Graphical Interface)
+
+brazilianportuguese.IconZadigName=Instalar driver USB (Zadig)
+english.IconZadigName=Install USB driver (Zadig)
+
+brazilianportuguese.IconZadigComment=Instala o driver WinUSB no CH341A (USB ID 1A86:5512)
+english.IconZadigComment=Installs the WinUSB driver on CH341A (USB ID 1A86:5512)
+
+brazilianportuguese.IconUninstallName=Desinstalar {#AppName}
+english.IconUninstallName=Uninstall {#AppName}
+
+brazilianportuguese.RunInstallDriver=Instalar o driver WinUSB do CH341A agora (abre o Zadig)
+english.RunInstallDriver=Install the CH341A WinUSB driver now (opens Zadig)
+
+brazilianportuguese.RunLaunchApp=Abrir o {#AppName} agora
+english.RunLaunchApp=Launch {#AppName} now
+
+brazilianportuguese.DriverPageCaption=Configuração do Driver USB (CH341A)
+english.DriverPageCaption=USB Driver Setup (CH341A)
+
+brazilianportuguese.DriverPageDescription=Leia antes de conectar e usar o programador no Windows.
+english.DriverPageDescription=Read before connecting and using the programmer on Windows.
+
+brazilianportuguese.DriverPageSubCaption=O {#AppName} foi instalado. Para detectar o CH341A no Windows, configure o driver WinUSB:
+english.DriverPageSubCaption={#AppName} has been installed. To detect the CH341A on Windows, configure the WinUSB driver:
+
+brazilianportuguese.DriverMsgTitle=ATENÇÃO: Driver USB necessário para o CH341A no Windows
+english.DriverMsgTitle=WARNING: USB driver required for CH341A on Windows
+
+brazilianportuguese.DriverMsgIntro=Tanto o motor nativo (libusb-1.0) quanto o flashrom.exe exigem o driver WinUSB no dispositivo CH341A em modo programador (USB ID 1A86:5512).
+english.DriverMsgIntro=Both the native engine (libusb-1.0) and flashrom.exe require the WinUSB driver on the CH341A device in programmer mode (USB ID 1A86:5512).
+
+brazilianportuguese.DriverMsgWchNote=O driver oficial CH341PAR da WCH (usado pelo NeoProgrammer / ASProgrammer) NÃO funciona com a libusb.
+english.DriverMsgWchNote=The official WCH CH341PAR driver (used by NeoProgrammer / ASProgrammer) does NOT work with libusb.
+
+brazilianportuguese.DriverMsgStepsHeader=Como instalar o driver WinUSB com o Zadig:
+english.DriverMsgStepsHeader=How to install the WinUSB driver with Zadig:
+
+brazilianportuguese.DriverMsgStep1=1. Conecte o CH341A com o jumper em modo programador (pinos 1-2).
+english.DriverMsgStep1=1. Connect the CH341A with the jumper in programmer mode (pins 1-2).
+
+brazilianportuguese.DriverMsgStep2a=2. Abra o Zadig (já incluído): menu Iniciar -> {#AppName} -> "Instalar driver USB (Zadig)",
+english.DriverMsgStep2a=2. Open Zadig (already included): Start Menu -> {#AppName} -> "Install USB driver (Zadig)",
+
+brazilianportuguese.DriverMsgStep2b=ou marque a opção na última tela deste instalador. Ele pede permissão de Administrador.
+english.DriverMsgStep2b=or check the option on the last screen of this installer. It asks for Administrator permission.
+
+brazilianportuguese.DriverMsgStep3=3. A lista já mostra todos os dispositivos (Options -> List All Devices vem marcado).
+english.DriverMsgStep3=3. The list already shows all devices (Options -> List All Devices is pre-selected).
+
+brazilianportuguese.DriverMsgStep4=4. Selecione o dispositivo cujo USB ID é 1A86 5512.
+english.DriverMsgStep4=4. Select the device whose USB ID is 1A86 5512.
+
+brazilianportuguese.DriverMsgStep5=5. Escolha o driver alvo "WinUSB" e clique em "Install Driver" / "Replace Driver".
+english.DriverMsgStep5=5. Choose the target driver "WinUSB" and click "Install Driver" / "Replace Driver".
+
+brazilianportuguese.DriverMsgRevertHeader=Precisa voltar depois para o driver da WCH (NeoProgrammer)?
+english.DriverMsgRevertHeader=Need to switch back to the WCH driver (NeoProgrammer) later?
+
+brazilianportuguese.DriverMsgRevertBody=Abra o Gerenciador de Dispositivos -> botão direito no CH341A -> Atualizar driver -> Procurar drivers no meu computador -> Permitir que eu escolha em uma lista de drivers disponíveis -> selecione o driver da WCH (ou reinstale o pacote CH341PAR.EXE).
+english.DriverMsgRevertBody=Open Device Manager -> right-click CH341A -> Update driver -> Browse my computer for drivers -> Let me pick from a list of available drivers on my computer -> select the WCH driver (or reinstall the CH341PAR.EXE package).
+
 [Tasks]
-Name: "desktopicon"; Description: "Criar atalho na Área de Trabalho (GUI)"; GroupDescription: "Atalhos adicionais:"; Flags: unchecked
-Name: "addtopath"; Description: "Adicionar pasta de instalação ao PATH (permite usar 'ch341prog' no terminal)"; GroupDescription: "Integração com o sistema:"
+Name: "desktopicon"; Description: "{cm:TaskDesktopIcon}"; GroupDescription: "{cm:GroupAdditionalIcons}"; Flags: unchecked
+Name: "addtopath"; Description: "{cm:TaskAddToPath}"; GroupDescription: "{cm:GroupSystemIntegration}"
 
 [Files]
 Source: "{#DistDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{group}\{#AppName}"; Filename: "{app}\{#AppGuiExe}"; WorkingDir: "{app}"; Comment: "Programador CH341A (Interface Gráfica)"
-Name: "{group}\Instalar driver USB (Zadig)"; Filename: "{app}\driver\zadig.exe"; WorkingDir: "{app}\driver"; Comment: "Instala o driver WinUSB no CH341A (USB ID 1A86:5512)"
-Name: "{group}\Desinstalar {#AppName}"; Filename: "{uninstallexe}"
-Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppGuiExe}"; WorkingDir: "{app}"; Tasks: desktopicon; Comment: "Programador CH341A (Interface Gráfica)"
+Name: "{group}\{#AppName}"; Filename: "{app}\{#AppGuiExe}"; WorkingDir: "{app}"; Comment: "{cm:IconGuiComment}"
+Name: "{group}\{cm:IconZadigName}"; Filename: "{app}\driver\zadig.exe"; WorkingDir: "{app}\driver"; Comment: "{cm:IconZadigComment}"
+Name: "{group}\{cm:IconUninstallName}"; Filename: "{uninstallexe}"
+Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppGuiExe}"; WorkingDir: "{app}"; Tasks: desktopicon; Comment: "{cm:IconGuiComment}"
 
 [Run]
-Filename: "{app}\driver\zadig.exe"; WorkingDir: "{app}\driver"; Description: "Instalar o driver WinUSB do CH341A agora (abre o Zadig)"; Flags: postinstall shellexec nowait skipifsilent unchecked
-Filename: "{app}\{#AppGuiExe}"; Description: "Abrir o ch341prog agora"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\driver\zadig.exe"; WorkingDir: "{app}\driver"; Description: "{cm:RunInstallDriver}"; Flags: postinstall shellexec nowait skipifsilent unchecked
+Filename: "{app}\{#AppGuiExe}"; Description: "{cm:RunLaunchApp}"; Flags: nowait postinstall skipifsilent
 
 [Code]
 var
@@ -168,30 +244,25 @@ var
   DriverMsg: String;
 begin
   DriverMsg :=
-    'ATENÇÃO: Driver USB necessário para o CH341A no Windows' + #13#10 +
+    CustomMessage('DriverMsgTitle') + #13#10 +
     '======================================================' + #13#10 + #13#10 +
-    'Tanto o motor nativo (libusb-1.0) quanto o flashrom.exe exigem o driver ' +
-    'WinUSB no dispositivo CH341A em modo programador (USB ID 1A86:5512).' + #13#10 + #13#10 +
-    'O driver oficial CH341PAR da WCH (usado pelo NeoProgrammer / ASProgrammer) ' +
-    'NÃO funciona com a libusb.' + #13#10 + #13#10 +
-    'Como instalar o driver WinUSB com o Zadig:' + #13#10 +
-    '  1. Conecte o CH341A com o jumper em modo programador (pinos 1-2).' + #13#10 +
-    '  2. Abra o Zadig (já incluído): menu Iniciar -> ch341prog -> "Instalar driver USB (Zadig)",' + #13#10 +
-    '     ou marque a opção na última tela deste instalador. Ele pede permissão de Administrador.' + #13#10 +
-    '  3. A lista já mostra todos os dispositivos (Options -> List All Devices vem marcado).' + #13#10 +
-    '  4. Selecione "USB-EPP/I2C... CH341A" (confira USB ID: 1A86 5512).' + #13#10 +
-    '  5. Escolha o driver alvo "WinUSB" e clique em "Install Driver" / "Replace Driver".' + #13#10 + #13#10 +
-    'Precisa voltar depois para o driver da WCH (NeoProgrammer)?' + #13#10 +
-    '  Abra o Gerenciador de Dispositivos -> botão direito no CH341A -> ' +
-    'Atualizar driver -> Procurar drivers no meu computador -> Permitir que eu ' +
-    'escolha em uma lista de drivers disponíveis -> selecione o driver da WCH ' +
-    '(ou reinstale o pacote CH341PAR.EXE).';
+    CustomMessage('DriverMsgIntro') + #13#10 + #13#10 +
+    CustomMessage('DriverMsgWchNote') + #13#10 + #13#10 +
+    CustomMessage('DriverMsgStepsHeader') + #13#10 +
+    '  ' + CustomMessage('DriverMsgStep1') + #13#10 +
+    '  ' + CustomMessage('DriverMsgStep2a') + #13#10 +
+    '     ' + CustomMessage('DriverMsgStep2b') + #13#10 +
+    '  ' + CustomMessage('DriverMsgStep3') + #13#10 +
+    '  ' + CustomMessage('DriverMsgStep4') + #13#10 +
+    '  ' + CustomMessage('DriverMsgStep5') + #13#10 + #13#10 +
+    CustomMessage('DriverMsgRevertHeader') + #13#10 +
+    '  ' + CustomMessage('DriverMsgRevertBody');
 
   DriverInfoPage := CreateOutputMsgMemoPage(
     wpInstalling,
-    'Configuração do Driver USB (CH341A)',
-    'Leia antes de conectar e usar o programador no Windows.',
-    'O ch341prog foi instalado. Para detectar o CH341A no Windows, configure o driver WinUSB:',
+    CustomMessage('DriverPageCaption'),
+    CustomMessage('DriverPageDescription'),
+    CustomMessage('DriverPageSubCaption'),
     DriverMsg
   );
 end;

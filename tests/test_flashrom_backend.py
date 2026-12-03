@@ -5,6 +5,9 @@ import random
 import sys
 import tempfile
 import unittest
+
+# os testes conferem mensagens em português, qualquer que seja o idioma do sistema
+os.environ["CH341PROG_LANG"] = "pt"
 from pathlib import Path
 
 HERE = Path(__file__).parent

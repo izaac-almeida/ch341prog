@@ -13,6 +13,7 @@ import atexit
 import threading
 import time
 
+from .i18n import _
 from .usb import BulkDevice, USBError
 
 VID, PID = 0x1A86, 0x5512
@@ -38,9 +39,11 @@ PINS_CS0_LOW = 0x36  # CS0 = 0
 # Na placa CH341A preta o CH341 é alimentado com 5 V: CS/SCK/MOSI saem em 5 V
 # mesmo com o VCC da memória em 3,3 V. Software não muda isso; o que dá para
 # fazer é só manter os pinos como saída durante a operação (Hi-Z no resto).
-LOGIC_5V_NOTE = ("Aviso: na placa CH341A preta sem modificação, CS/SCK/MOSI saem em 5 V mesmo com "
-                 "o chip em 3,3 V. Meça com o multímetro; se der 5 V, faça o mod 3,3 V ou use um "
-                 "conversor de nível (os pinos só ficam ativos durante a operação).")
+def logic_5v_note():
+    """Aviso do bug dos 5 V, no idioma atual."""
+    return _("Aviso: na placa CH341A preta sem modificação, CS/SCK/MOSI saem em 5 V mesmo com "
+             "o chip em 3,3 V. Meça com o multímetro; se der 5 V, faça o mod 3,3 V ou use um "
+             "conversor de nível (os pinos só ficam ativos durante a operação).")
 
 REV = bytes(int(f"{i:08b}"[::-1], 2) for i in range(256))
 
@@ -184,7 +187,7 @@ class CH341:
                 while len(got) < nresp:
                     chunk = self.t.read(PKT, timeout)
                     if not chunk:
-                        raise CH341Error("CH341 parou de responder")
+                        raise CH341Error(_("CH341 parou de responder"))
                     got.extend(chunk)
             except Exception as e:  # noqa: BLE001 - repassado para a thread principal
                 err.append(e)
@@ -198,7 +201,7 @@ class CH341:
         if err:
             raise err[0]
         if th.is_alive() or len(got) < nresp:
-            raise CH341Error(f"resposta incompleta ({len(got)}/{nresp})")
+            raise CH341Error(_("resposta incompleta ({got}/{total})").format(got=len(got), total=nresp))
         return bytes(got[:nresp])
 
     # ---------------------------------------------------------------- I2C
@@ -270,7 +273,7 @@ class CH341:
             if n:
                 r = self.t.read(PKT)
                 if len(r) < n:
-                    raise CH341Error(f"I2C: resposta curta ({len(r)}/{n})")
+                    raise CH341Error(_("I2C: resposta curta ({got}/{total})").format(got=len(r), total=n))
                 result += r[:n]
         return bytes(result)
 

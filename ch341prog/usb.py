@@ -8,23 +8,33 @@ thread pode ler enquanto outra escreve (é assim que o pipeline SPI funciona).
 import ctypes
 import ctypes.util
 
+from .i18n import _
 from .paths import IS_WINDOWS, find_bundled
 
 _lib = None
 
 
 class USBError(IOError):
-    pass
+    def __init__(self, msg, code=None):
+        super().__init__(msg)
+        self.code = code     # código de erro da libusb (-3 = acesso negado...), se houver
 
 
-LIBUSB_ERRORS = {
-    -1: "erro de I/O", -2: "parâmetro inválido", -3: ("acesso negado (no Windows: instale o driver WinUSB com driver\\zadig.exe, na pasta do programa)" if IS_WINDOWS
-         else "acesso negado (rode como root ou instale a regra udev)"),
-    -4: "dispositivo desconectado", -5: ("não encontrado (no Windows: o CH341A precisa do driver WinUSB, veja README-windows.md)"
-         if IS_WINDOWS else "não encontrado"), -6: "ocupado (outro programa usando o CH341?)",
-    -7: "timeout", -8: "overflow", -9: "pipe/stall", -10: "interrompido", -11: "sem memória",
-    -12: "não suportado", -99: "outro erro",
-}
+def libusb_error(rc):
+    """Texto do erro da libusb no idioma atual."""
+    if rc == -3:
+        return (_("acesso negado (no Windows: instale o driver WinUSB com driver\\zadig.exe, na pasta do programa)")
+                if IS_WINDOWS else _("acesso negado (rode como root ou instale a regra udev)"))
+    if rc == -5:
+        return (_("não encontrado (no Windows: o CH341A precisa do driver WinUSB, veja README-windows.md)")
+                if IS_WINDOWS else _("não encontrado"))
+    table = {
+        -1: _("erro de I/O"), -2: _("parâmetro inválido"), -4: _("dispositivo desconectado"),
+        -6: _("ocupado (outro programa usando o CH341?)"), -7: "timeout", -8: "overflow",
+        -9: "pipe/stall", -10: _("interrompido"), -11: _("sem memória"), -12: _("não suportado"),
+        -99: _("outro erro"),
+    }
+    return table.get(rc, str(rc))
 
 
 def lib():
@@ -39,7 +49,7 @@ def lib():
         try:
             L = ctypes.CDLL(name)
         except OSError as e:
-            raise USBError(f"não consegui carregar a libusb ({name}): {e}") from e
+            raise USBError(_("não consegui carregar a libusb ({name}): {err}").format(name=name, err=e)) from e
         vp, i, u8p = ctypes.c_void_p, ctypes.c_int, ctypes.POINTER(ctypes.c_ubyte)
         L.libusb_init.argtypes = [ctypes.POINTER(vp)]
         L.libusb_exit.argtypes = [vp]
@@ -57,7 +67,7 @@ def lib():
 
 def _check(rc, what):
     if rc < 0:
-        raise USBError(f"{what}: {LIBUSB_ERRORS.get(rc, rc)}")
+        raise USBError(f"{what}: {libusb_error(rc)}", rc)
     return rc
 
 
@@ -71,10 +81,11 @@ class BulkDevice:
         self.h = L.libusb_open_device_with_vid_pid(self.ctx, vid, pid)
         if not self.h:
             L.libusb_exit(self.ctx)
-            hint = ("conectado? no Windows o CH341A precisa do driver WinUSB (rode driver\\zadig.exe, na pasta do programa); "
-                    "o driver CH341PAR da WCH não funciona com libusb" if IS_WINDOWS
-                    else "conectado? permissão? (regra udev 99-ch341a.rules)")
-            raise USBError(f"dispositivo {vid:04x}:{pid:04x} não encontrado ({hint})")
+            hint = (_("conectado? no Windows o CH341A precisa do driver WinUSB (rode driver\\zadig.exe, na pasta do "
+                      "programa); o driver CH341PAR da WCH não funciona com libusb") if IS_WINDOWS
+                    else _("conectado? permissão? (regra udev 99-ch341a.rules)"))
+            raise USBError(_("dispositivo {vid:04x}:{pid:04x} não encontrado ({hint})").format(vid=vid, pid=pid, hint=hint),
+                           -5)
         L.libusb_set_auto_detach_kernel_driver(self.h, 1)
         try:
             _check(L.libusb_claim_interface(self.h, interface), "claim_interface")
@@ -122,7 +133,7 @@ class BulkDevice:
         _check(lib().libusb_bulk_transfer(self.h, self.ep_out, buf, len(data), ctypes.byref(done), timeout),
                "bulk OUT")
         if done.value != len(data):
-            raise USBError(f"bulk OUT incompleto ({done.value}/{len(data)})")
+            raise USBError(_("bulk OUT incompleto ({done}/{total})").format(done=done.value, total=len(data)))
 
     def read(self, size, timeout=2000) -> bytes:
         buf = (ctypes.c_ubyte * size)()

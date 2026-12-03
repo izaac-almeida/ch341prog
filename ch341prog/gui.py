@@ -24,8 +24,9 @@ gi.require_version("Gdk", "4.0")
 from gi.repository import Gdk, Gio, GLib, GObject, Gtk  # noqa: E402
 
 from . import APP_NAME  # noqa: E402
-from .ch341 import CH341, CH341Error, I2C_SPEEDS, LOGIC_5V_NOTE  # noqa: E402
+from .ch341 import CH341, CH341Error, I2C_SPEEDS, logic_5v_note  # noqa: E402
 from .chipdb import KINDS, Chip, ChipDB  # noqa: E402
+from .i18n import _, set_language, get_language, LANGUAGES  # noqa: E402
 from .memories import I2cEeprom, MemoryError_, Microwire, SpiEeprom, SpiNor  # noqa: E402
 from . import flashrom_backend  # noqa: E402
 from .flashrom_backend import FlashromSpi  # noqa: E402
@@ -34,11 +35,18 @@ from .usb import USBError  # noqa: E402
 
 APP_ID = "io.github.ch341prog"
 ICON_NAME = "ch341prog"
-AUTO_LABEL = "Auto (pelo JEDEC ID)"
 KIND_KEYS = list(KINDS.keys())
 SPEED_KEYS = list(I2C_SPEEDS.keys())
-THEMES = [("system", "Sistema"), ("light", "Claro"), ("dark", "Escuro")]
+LANG_KEYS = list(LANGUAGES.keys())
 CONFIG_PATH = config_dir() / "gui.json"
+
+
+def auto_label() -> str:
+    return _("Auto (pelo JEDEC ID)")
+
+
+def themes() -> list[tuple[str, str]]:
+    return [("system", _("Sistema")), ("light", _("Claro")), ("dark", _("Escuro"))]
 
 
 def load_config() -> dict:
@@ -167,7 +175,7 @@ def parse_hex_offset(text: str) -> int:
     """Converte string hexadecimal (ex.: '0x1A00' ou '1A00') em inteiro."""
     s = text.strip()
     if not s:
-        raise ValueError("Informe um offset em hexadecimal.")
+        raise ValueError(_("Informe um offset em hexadecimal."))
     if s.lower().startswith("0x"):
         s = s[2:]
     return int(s, 16)
@@ -182,7 +190,9 @@ def parse_i2c_addr(text: str) -> int:
         s = s[2:]
     val = int(s, 16)
     if not (0x08 <= val <= 0x77):
-        raise ValueError(f"Endereço I2C inválido: 0x{val:02X} (esperado 0x08..0x77).")
+        raise ValueError(
+            _("Endereço I2C inválido: 0x{val:02X} (esperado 0x08..0x77).").format(val=val)
+        )
     return val
 
 
@@ -265,7 +275,9 @@ class _ProgressTracker:
             if done == 0:
                 GLib.idle_add(self._ui_callback, None, f"{phase}...")
             else:
-                GLib.idle_add(self._ui_callback, 1.0, f"{phase}: concluído")
+                GLib.idle_add(
+                    self._ui_callback, 1.0, _("{phase}: concluído").format(phase=phase)
+                )
             return
 
         fraction = min(1.0, max(0.0, done / total))
@@ -305,10 +317,12 @@ class CH341Window(Gtk.ApplicationWindow):
 
         self.connect("close-request", self._on_close_request)
         self._log(
-            f"Banco carregado com {len(self.db.chips)} chips. "
-            "Pronto — selecione o chip ou clique em Detectar."
+            _(
+                "Banco carregado com {n} chips. "
+                "Pronto — selecione o chip ou clique em Detectar."
+            ).format(n=len(self.db.chips))
         )
-        self._log(LOGIC_5V_NOTE)
+        self._log(logic_5v_note())
 
     # ------------------------------------------------------------ CSS / UI
     def _current_engine(self) -> str:
@@ -317,14 +331,28 @@ class CH341Window(Gtk.ApplicationWindow):
     def _on_engine_changed(self, _dd, _pspec) -> None:
         self._config["engine"] = self._current_engine()
         save_config(self._config)
-        self._log(f"Motor SPI: {self._config['engine']}")
+        self._log(_("Motor SPI: {engine}").format(engine=self._config["engine"]))
 
     def _on_theme_changed(self, dd, _pspec) -> None:
         idx = dd.get_selected()
-        theme = THEMES[idx][0] if 0 <= idx < len(THEMES) else "system"
+        theme_list = themes()
+        theme = theme_list[idx][0] if 0 <= idx < len(theme_list) else "system"
         apply_theme(theme)
         self._config["theme"] = theme
         save_config(self._config)
+
+    def _on_lang_changed(self, dd, _pspec) -> None:
+        idx = dd.get_selected()
+        lang = LANG_KEYS[idx] if 0 <= idx < len(LANG_KEYS) else "auto"
+        if lang == self._config.get("lang", "auto"):
+            return
+        self._config["lang"] = lang
+        save_config(self._config)
+        self._show_info(
+            "Idioma / Language",
+            "Reinicie o CH341 PROGRAMMER para aplicar o idioma.\n"
+            "Restart CH341 PROGRAMMER to apply the language.",
+        )
 
     def _install_css(self) -> None:
         display = Gdk.Display.get_default()
@@ -351,16 +379,16 @@ class CH341Window(Gtk.ApplicationWindow):
         top_grid = Gtk.Grid(column_spacing=8, row_spacing=6)
         root.append(top_grid)
 
-        kind_lbl = Gtk.Label(label="Tipo:", xalign=1.0)
+        kind_lbl = Gtk.Label(label=_("Tipo:"), xalign=1.0)
         self.kind_dd = Gtk.DropDown(
             model=Gtk.StringList.new([KINDS[k] for k in KIND_KEYS])
         )
         self.kind_dd.set_selected(0)
         self.kind_dd.connect("notify::selected", self._on_kind_changed)
 
-        search_lbl = Gtk.Label(label="Buscar:", xalign=1.0)
+        search_lbl = Gtk.Label(label=_("Buscar:"), xalign=1.0)
         self.search_entry = Gtk.SearchEntry()
-        self.search_entry.set_placeholder_text("Nome, fabricante ou ID JEDEC...")
+        self.search_entry.set_placeholder_text(_("Nome, fabricante ou ID JEDEC..."))
         self.search_entry.set_hexpand(True)
         self.search_entry.connect("search-changed", self._on_search_changed)
 
@@ -373,11 +401,13 @@ class CH341Window(Gtk.ApplicationWindow):
         self.chip_dd.connect("notify::selected", self._on_chip_changed)
 
         vcc_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
-        vcc_title = Gtk.Label(label="Tensão do chip:", xalign=1.0)
+        vcc_title = Gtk.Label(label=_("Tensão do chip:"), xalign=1.0)
         self.vcc_warn_lbl = Gtk.Label(label="—", xalign=0.0)
         self.vcc_warn_lbl.set_tooltip_text(
-            "Tensão de alimentação esperada pelo chip, segundo o banco de dados.\n"
-            "O CH341A não mede tensão: confira o jumper (3.3/5 V) ou o adaptador 1.8 V."
+            _(
+                "Tensão de alimentação esperada pelo chip, segundo o banco de dados.\n"
+                "O CH341A não mede tensão: confira o jumper (3.3/5 V) ou o adaptador 1.8 V."
+            )
         )
         vcc_box.append(vcc_title)
         vcc_box.append(self.vcc_warn_lbl)
@@ -396,14 +426,14 @@ class CH341Window(Gtk.ApplicationWindow):
         btn_bar = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
         root.append(btn_bar)
 
-        self.btn_detect = Gtk.Button(label="Detectar")
-        self.btn_read = Gtk.Button(label="Ler")
-        self.btn_erase = Gtk.Button(label="Apagar")
-        self.btn_write = Gtk.Button(label="Gravar")
-        self.btn_verify = Gtk.Button(label="Verificar")
-        self.btn_blank = Gtk.Button(label="Checar vazio")
-        self.btn_open = Gtk.Button(label="Abrir arquivo")
-        self.btn_save = Gtk.Button(label="Salvar arquivo")
+        self.btn_detect = Gtk.Button(label=_("Detectar"))
+        self.btn_read = Gtk.Button(label=_("Ler"))
+        self.btn_erase = Gtk.Button(label=_("Apagar"))
+        self.btn_write = Gtk.Button(label=_("Gravar"))
+        self.btn_verify = Gtk.Button(label=_("Verificar"))
+        self.btn_blank = Gtk.Button(label=_("Checar vazio"))
+        self.btn_open = Gtk.Button(label=_("Abrir arquivo"))
+        self.btn_save = Gtk.Button(label=_("Salvar arquivo"))
 
         self.btn_write.add_css_class("suggested-action")
         self.btn_erase.add_css_class("destructive-action")
@@ -449,24 +479,26 @@ class CH341Window(Gtk.ApplicationWindow):
         opt_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
         root.append(opt_box)
 
-        speed_lbl = Gtk.Label(label="Velocidade I2C:")
+        speed_lbl = Gtk.Label(label=_("Velocidade I2C:"))
         self.speed_dd = Gtk.DropDown(model=Gtk.StringList.new(SPEED_KEYS))
         self.speed_dd.set_selected(SPEED_KEYS.index("100k"))
         self.speed_dd.set_tooltip_text(
-            "Velocidade do barramento I2C (também influencia o clock SPI no CH341A)"
+            _("Velocidade do barramento I2C (também influencia o clock SPI no CH341A)")
         )
 
-        addr_lbl = Gtk.Label(label="Endereço I2C:")
+        addr_lbl = Gtk.Label(label=_("Endereço I2C:"))
         self.i2c_addr_entry = Gtk.Entry()
         self.i2c_addr_entry.set_text("0x50")
         self.i2c_addr_entry.set_width_chars(7)
         self.i2c_addr_entry.set_max_length(6)
         self.i2c_addr_entry.add_css_class("mono-entry")
-        self.i2c_addr_entry.set_tooltip_text("Endereço 7-bit em hexadecimal (padrão 0x50)")
+        self.i2c_addr_entry.set_tooltip_text(
+            _("Endereço 7-bit em hexadecimal (padrão 0x50)")
+        )
 
         self.mw_le_check = Gtk.CheckButton(label="Microwire little-endian (x16)")
         self.erase_first_check = Gtk.CheckButton(
-            label="Apagar chip inteiro antes de gravar"
+            label=_("Apagar chip inteiro antes de gravar")
         )
 
         opt_box.append(speed_lbl)
@@ -476,29 +508,43 @@ class CH341Window(Gtk.ApplicationWindow):
         opt_box.append(self.mw_le_check)
         opt_box.append(self.erase_first_check)
 
-        opt_box.append(Gtk.Label(label="Motor SPI:"))
+        opt_box.append(Gtk.Label(label=_("Motor SPI:")))
         self.engine_dd = Gtk.DropDown(model=Gtk.StringList.new(["ch341prog", "flashrom"]))
         self._flashrom_ok = flashrom_backend.available()
         if self._config.get("engine") == "flashrom" and self._flashrom_ok:
             self.engine_dd.set_selected(1)
-        self.engine_dd.set_tooltip_text(
+        engine_tip = _(
             "ch341prog: driver próprio. flashrom: usa o flashrom instalado "
             "(melhor para chips SPI com tratamento especial)."
-            + ("" if self._flashrom_ok else "\nflashrom não encontrado no PATH.")
         )
+        if not self._flashrom_ok:
+            engine_tip += "\n" + _("flashrom não encontrado no PATH.")
+        self.engine_dd.set_tooltip_text(engine_tip)
         self.engine_dd.connect("notify::selected", self._on_engine_changed)
         opt_box.append(self.engine_dd)
 
         theme_spacer = Gtk.Box()
         theme_spacer.set_hexpand(True)
         opt_box.append(theme_spacer)
-        opt_box.append(Gtk.Label(label="Tema:"))
-        self.theme_dd = Gtk.DropDown(model=Gtk.StringList.new([t[1] for t in THEMES]))
-        keys = [t[0] for t in THEMES]
+        opt_box.append(Gtk.Label(label=_("Tema:")))
+        theme_list = themes()
+        self.theme_dd = Gtk.DropDown(model=Gtk.StringList.new([t[1] for t in theme_list]))
+        keys = [t[0] for t in theme_list]
         current = self._config.get("theme", "system")
         self.theme_dd.set_selected(keys.index(current) if current in keys else 0)
         self.theme_dd.connect("notify::selected", self._on_theme_changed)
         opt_box.append(self.theme_dd)
+
+        opt_box.append(Gtk.Label(label=_("Idioma:")))
+        self.lang_dd = Gtk.DropDown(
+            model=Gtk.StringList.new([LANGUAGES[k] for k in LANG_KEYS])
+        )
+        current_lang = self._config.get("lang", "auto")
+        self.lang_dd.set_selected(
+            LANG_KEYS.index(current_lang) if current_lang in LANG_KEYS else 0
+        )
+        self.lang_dd.connect("notify::selected", self._on_lang_changed)
+        opt_box.append(self.lang_dd)
 
         root.append(Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL))
 
@@ -519,19 +565,19 @@ class CH341Window(Gtk.ApplicationWindow):
         self.buffer_info_lbl.set_hexpand(True)
         self.buffer_info_lbl.set_ellipsize(3)  # Pango.EllipsizeMode.END
 
-        goto_lbl = Gtk.Label(label="Ir para offset (hex):")
+        goto_lbl = Gtk.Label(label=_("Ir para offset (hex):"))
         self.goto_entry = Gtk.Entry()
         self.goto_entry.set_placeholder_text("0x000000")
         self.goto_entry.set_width_chars(11)
         self.goto_entry.add_css_class("mono-entry")
         self.goto_entry.connect("activate", self._on_goto_offset)
 
-        self.btn_goto = Gtk.Button(label="Ir")
+        self.btn_goto = Gtk.Button(label=_("Ir"))
         self.btn_goto.connect("clicked", self._on_goto_offset)
 
-        self.btn_edit_row = Gtk.Button(label="Editar linha")
+        self.btn_edit_row = Gtk.Button(label=_("Editar linha"))
         self.btn_edit_row.set_tooltip_text(
-            "Edita os 16 bytes da linha selecionada (ou dê duplo clique na linha)"
+            _("Edita os 16 bytes da linha selecionada (ou dê duplo clique na linha)")
         )
         self.btn_edit_row.connect("clicked", self._on_edit_selected_row)
 
@@ -583,14 +629,14 @@ class CH341Window(Gtk.ApplicationWindow):
 
         self.progress_bar = Gtk.ProgressBar()
         self.progress_bar.set_show_text(True)
-        self.progress_bar.set_text("Ocioso")
+        self.progress_bar.set_text(_("Ocioso"))
         self.progress_bar.set_fraction(0.0)
         bottom_section.append(self.progress_bar)
 
         log_hdr = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
         log_title = Gtk.Label(label="Status / Log", xalign=0.0)
         log_title.set_hexpand(True)
-        btn_clear_log = Gtk.Button(label="Limpar log")
+        btn_clear_log = Gtk.Button(label=_("Limpar log"))
         btn_clear_log.connect("clicked", self._on_clear_log)
         log_hdr.append(log_title)
         log_hdr.append(btn_clear_log)
@@ -631,17 +677,21 @@ class CH341Window(Gtk.ApplicationWindow):
     def _on_goto_offset(self, _widget) -> None:
         buf = self.hex_model.buffer
         if not buf:
-            self._show_info("Buffer vazio", "Não há dados carregados no editor hex.")
+            self._show_info(
+                _("Buffer vazio"), _("Não há dados carregados no editor hex.")
+            )
             return
         try:
             offset = parse_hex_offset(self.goto_entry.get_text())
         except ValueError as err:
-            self._show_error("Offset inválido", str(err))
+            self._show_error(_("Offset inválido"), str(err))
             return
         if offset < 0 or offset >= len(buf):
             self._show_error(
-                "Offset fora do limite",
-                f"0x{offset:X} excede o tamanho do buffer (0x0..0x{len(buf) - 1:X}).",
+                _("Offset fora do limite"),
+                _("0x{offset:X} excede o tamanho do buffer (0x0..0x{max_off:X}).").format(
+                    offset=offset, max_off=len(buf) - 1
+                ),
             )
             return
         row = offset // BYTES_PER_ROW
@@ -652,7 +702,11 @@ class CH341Window(Gtk.ApplicationWindow):
                 Gtk.ListScrollFlags.FOCUS | Gtk.ListScrollFlags.SELECT,
                 None,
             )
-        self._log(f"Ir para offset 0x{offset:08X} (linha {row}).")
+        self._log(
+            _("Ir para offset 0x{offset:08X} (linha {row}).").format(
+                offset=offset, row=row
+            )
+        )
 
     def _on_edit_selected_row(self, _btn) -> None:
         if self._busy:
@@ -660,8 +714,8 @@ class CH341Window(Gtk.ApplicationWindow):
         pos = self.hex_selection.get_selected()
         if pos == Gtk.INVALID_LIST_POSITION or pos >= self.hex_model.get_n_items():
             self._show_info(
-                "Nenhuma linha selecionada",
-                "Selecione uma linha no editor hex (ou dê duplo clique sobre ela) para editar.",
+                _("Nenhuma linha selecionada"),
+                _("Selecione uma linha no editor hex (ou dê duplo clique sobre ela) para editar."),
             )
             return
         self._open_edit_row_dialog(pos)
@@ -681,7 +735,7 @@ class CH341Window(Gtk.ApplicationWindow):
             return
 
         win = Gtk.Window(
-            title=f"Editar offset 0x{offset:08X}",
+            title=_("Editar offset 0x{offset:08X}").format(offset=offset),
             transient_for=self,
             modal=True,
             resizable=False,
@@ -696,7 +750,9 @@ class CH341Window(Gtk.ApplicationWindow):
         win.set_child(box)
 
         desc = Gtk.Label(
-            label=f"Digite {expected_len} bytes em hexadecimal (offset 0x{offset:08X}..0x{offset + expected_len - 1:08X}):",
+            label=_(
+                "Digite {n} bytes em hexadecimal (offset 0x{start:08X}..0x{end:08X}):"
+            ).format(n=expected_len, start=offset, end=offset + expected_len - 1),
             xalign=0.0,
         )
         box.append(desc)
@@ -713,8 +769,8 @@ class CH341Window(Gtk.ApplicationWindow):
 
         btn_box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
         btn_box.set_halign(Gtk.Align.END)
-        btn_cancel = Gtk.Button(label="Cancelar")
-        btn_apply = Gtk.Button(label="Aplicar")
+        btn_cancel = Gtk.Button(label=_("Cancelar"))
+        btn_apply = Gtk.Button(label=_("Aplicar"))
         btn_apply.add_css_class("suggested-action")
         btn_box.append(btn_cancel)
         btn_box.append(btn_apply)
@@ -724,15 +780,17 @@ class CH341Window(Gtk.ApplicationWindow):
             raw = "".join(entry.get_text().split())
             if len(raw) != expected_len * 2:
                 err_lbl.set_text(
-                    f"Esperados exatamente {expected_len} bytes ({expected_len * 2} dígitos hex); "
-                    f"recebidos {len(raw)} dígitos."
+                    _(
+                        "Esperados exatamente {n} bytes ({digits} dígitos hex); "
+                        "recebidos {got} dígitos."
+                    ).format(n=expected_len, digits=expected_len * 2, got=len(raw))
                 )
                 err_lbl.set_visible(True)
                 return
             try:
                 new_bytes = bytes.fromhex(raw)
             except ValueError:
-                err_lbl.set_text("Conteúdo contém caracteres hexadecimais inválidos.")
+                err_lbl.set_text(_("Conteúdo contém caracteres hexadecimais inválidos."))
                 err_lbl.set_visible(True)
                 return
 
@@ -742,7 +800,9 @@ class CH341Window(Gtk.ApplicationWindow):
                 self._modified = True
                 self._update_title_and_summary()
                 self._log(
-                    f"Buffer editado em 0x{offset:08X}: {new_bytes.hex(' ').upper()}"
+                    _("Buffer editado em 0x{offset:08X}: {hexdata}").format(
+                        offset=offset, hexdata=new_bytes.hex(" ").upper()
+                    )
                 )
             win.close()
 
@@ -802,9 +862,10 @@ class CH341Window(Gtk.ApplicationWindow):
 
         items: list[Chip | None] = []
         labels: list[str] = []
-        if kind == "spi" and (not query or query.lower() in AUTO_LABEL.lower()):
+        auto = auto_label()
+        if kind == "spi" and (not query or query.lower() in auto.lower()):
             items.append(None)
-            labels.append(AUTO_LABEL)
+            labels.append(auto)
 
         for chip in chips:
             items.append(chip)
@@ -826,22 +887,22 @@ class CH341Window(Gtk.ApplicationWindow):
             # modo Auto: mostra o último chip detectado, se houver
             chip = getattr(self, "_last_detected_chip", None)
             if chip is not None and chip.kind == "spi":
-                suffix = " (detectado)"
+                suffix = " " + _("(detectado)")
             else:
                 chip = None
         lbl = self.vcc_warn_lbl
         lbl.remove_css_class("warning-label")
         lbl.remove_css_class("dim-label")
         if chip is None:
-            lbl.set_text("detecte o chip" if self._current_kind() == "spi" else "—")
+            lbl.set_text(_("detecte o chip") if self._current_kind() == "spi" else "—")
             lbl.add_css_class("dim-label")
         elif not chip.vcc_text():
-            lbl.set_text("não informada" + suffix)
+            lbl.set_text(_("não informada") + suffix)
             lbl.add_css_class("dim-label")
         else:
             text = chip.vcc_text() + suffix
             if chip.vcc == "1.8":
-                text = "⚠ " + text + " — use adaptador 1.8 V!"
+                text = _("⚠ {vcc} — use adaptador 1.8 V!").format(vcc=text)
                 lbl.add_css_class("warning-label")
             lbl.set_text(text)
 
@@ -864,11 +925,11 @@ class CH341Window(Gtk.ApplicationWindow):
     def _update_title_and_summary(self) -> None:
         buf = self.hex_model.buffer
         if not buf:
-            self.set_title(f"{APP_NAME} — Sem dados")
-            self.buffer_info_lbl.set_text("Buffer vazio")
+            self.set_title(f"{APP_NAME} — " + _("Sem dados"))
+            self.buffer_info_lbl.set_text(_("Buffer vazio"))
             return
         crc = zlib.crc32(buf) & 0xFFFFFFFF
-        name = self._current_file or "[sem arquivo]"
+        name = self._current_file or _("[sem arquivo]")
         mod = "*" if self._modified else ""
         sz_txt = f"{_fmt_size(len(buf))} ({len(buf)} B)"
         summary = f"{name}{mod} — {sz_txt} — CRC32: {crc:08X}"
@@ -917,7 +978,7 @@ class CH341Window(Gtk.ApplicationWindow):
         dlg.show(self)
 
     def _show_error(self, title: str, detail: str) -> None:
-        self._log(f"ERRO — {title}: {detail}")
+        self._log(_("ERRO — {title}: {detail}").format(title=title, detail=detail))
         self._show_alert(title, detail)
 
     def _show_info(self, title: str, detail: str) -> None:
@@ -960,8 +1021,8 @@ class CH341Window(Gtk.ApplicationWindow):
         if not self._busy:
             return False
         self._show_info(
-            "Operação em andamento",
-            "Aguarde a conclusão da operação atual com o CH341A antes de fechar.",
+            _("Operação em andamento"),
+            _("Aguarde a conclusão da operação atual com o CH341A antes de fechar."),
         )
         return True
 
@@ -971,7 +1032,7 @@ class CH341Window(Gtk.ApplicationWindow):
         chip = self._current_chip()
         if kind != "spi" and chip is None:
             raise MemoryError_(
-                "Nenhum chip selecionado. Ajuste a busca e escolha um chip na lista."
+                _("Nenhum chip selecionado. Ajuste a busca e escolha um chip na lista.")
             )
         speed = self._current_speed()
         i2c_addr = parse_i2c_addr(self.i2c_addr_entry.get_text()) if kind == "i2c" else 0x50
@@ -985,14 +1046,14 @@ class CH341Window(Gtk.ApplicationWindow):
         if kind == "spi":
             return SpiNor(dev, chip, self.db)
         if chip is None:
-            raise MemoryError_("Selecione um chip antes de continuar.")
+            raise MemoryError_(_("Selecione um chip antes de continuar."))
         if kind == "spi_eeprom":
             return SpiEeprom(dev, chip)
         if kind == "i2c":
             return I2cEeprom(dev, chip, addr=i2c_addr)
         if kind == "mw":
             return Microwire(dev, chip, little_endian=mw_le)
-        raise MemoryError_(f"Tipo de memória desconhecido: {kind}")
+        raise MemoryError_(_("Tipo de memória desconhecido: {kind}").format(kind=kind))
 
     def _run_op(self, op_name: str, worker_fn, on_done) -> None:
         if self._busy:
@@ -1000,14 +1061,14 @@ class CH341Window(Gtk.ApplicationWindow):
         try:
             params = self._collect_params()
         except (ValueError, MemoryError_) as err:
-            self._show_error("Parâmetros inválidos", str(err))
+            self._show_error(_("Parâmetros inválidos"), str(err))
             return
 
         kind, chip, speed, i2c_addr, mw_le, erase_first = params
         use_flashrom = kind == "spi" and self._current_engine() == "flashrom"
         self._set_busy(True, f"{op_name}...")
         self.progress_bar.set_fraction(0.0)
-        self._log(f"Iniciando: {op_name}...")
+        self._log(_("Iniciando: {op}...").format(op=op_name))
 
         tracker = _ProgressTracker(self._update_progress_ui)
 
@@ -1032,12 +1093,12 @@ class CH341Window(Gtk.ApplicationWindow):
         threading.Thread(target=thread_main, daemon=True).start()
 
     def _finish_op_error(self, op_name: str, message: str) -> bool:
-        self._set_busy(False, f"Erro em: {op_name}")
-        self._show_error(f"Falha em {op_name}", message)
+        self._set_busy(False, _("Erro em: {op}").format(op=op_name))
+        self._show_error(_("Falha em {op}").format(op=op_name), message)
         return False
 
     def _finish_op_ok(self, op_name: str, result, on_done) -> bool:
-        self._set_busy(False, f"Concluído: {op_name}")
+        self._set_busy(False, _("Concluído: {op}").format(op=op_name))
         self.progress_bar.set_fraction(1.0)
         if on_done is not None:
             on_done(result)
@@ -1045,10 +1106,10 @@ class CH341Window(Gtk.ApplicationWindow):
 
     def _detect_and_log(self, mem) -> str:
         info = mem.detect()
-        self._log_async(f"Detectado: {info}")
+        self._log_async(_("Detectado: {info}").format(info=info))
         if mem.chip is not None and mem.chip.vcc == "1.8":
             self._log_async(
-                "ATENÇÃO: chip de 1.8V! Certifique-se de usar adaptador 1.8V no CH341A."
+                _("ATENÇÃO: chip de 1.8V! Certifique-se de usar adaptador 1.8V no CH341A.")
             )
         return info
 
@@ -1062,9 +1123,9 @@ class CH341Window(Gtk.ApplicationWindow):
             info, chip, _size = res
             self._last_detected_chip = chip
             self._update_vcc_warning()
-            self._show_info("Chip detectado", info)
+            self._show_info(_("Chip detectado"), info)
 
-        self._run_op("Detectar", work, done)
+        self._run_op(_("Detectar"), work, done)
 
     def _on_read(self, _btn) -> None:
         def work(mem, prog, _erase_first):
@@ -1078,16 +1139,25 @@ class CH341Window(Gtk.ApplicationWindow):
             data, chip, size, elapsed = res
             self._last_detected_chip = chip
             self._update_vcc_warning()
-            label = f"[chip {chip.name}]" if chip is not None else "[leitura do chip]"
+            label = f"[chip {chip.name}]" if chip is not None else _("[leitura do chip]")
             self._set_buffer(data, label, modified=False)
             crc = zlib.crc32(data) & 0xFFFFFFFF
             rate = (len(data) / 1024.0 / elapsed) if elapsed > 0 else 0.0
             self._log(
-                f"Leitura concluída: {_fmt_size(len(data))} ({len(data)} B, "
-                f"chip {_fmt_size(size)}) em {elapsed:.2f} s ({rate:.1f} KiB/s) — CRC32 {crc:08X}."
+                _(
+                    "Leitura concluída: {size_fmt} ({size_bytes} B, "
+                    "chip {chip_size}) em {elapsed:.2f} s ({rate:.1f} KiB/s) — CRC32 {crc:08X}."
+                ).format(
+                    size_fmt=_fmt_size(len(data)),
+                    size_bytes=len(data),
+                    chip_size=_fmt_size(size),
+                    elapsed=elapsed,
+                    rate=rate,
+                    crc=crc,
+                )
             )
 
-        self._run_op("Ler", work, done)
+        self._run_op(_("Ler"), work, done)
 
     def _on_erase(self, _btn) -> None:
         if self._busy:
@@ -1095,17 +1165,19 @@ class CH341Window(Gtk.ApplicationWindow):
         try:
             _kind, chip, _speed, _addr, _le, _ef = self._collect_params()
         except (ValueError, MemoryError_) as err:
-            self._show_error("Parâmetros inválidos", str(err))
+            self._show_error(_("Parâmetros inválidos"), str(err))
             return
 
-        chip_desc = chip.label() if chip is not None else AUTO_LABEL
+        chip_desc = chip.label() if chip is not None else auto_label()
         dlg = Gtk.AlertDialog()
-        dlg.set_message("Apagar chip?")
+        dlg.set_message(_("Apagar chip?"))
         dlg.set_detail(
-            f"Todo o conteúdo do chip ({chip_desc}) será apagado (preenchido com 0xFF). "
-            "Esta operação não pode ser desfeita."
+            _(
+                "Todo o conteúdo do chip ({chip}) será apagado (preenchido com 0xFF). "
+                "Esta operação não pode ser desfeita."
+            ).format(chip=chip_desc)
         )
-        dlg.set_buttons(["Cancelar", "Apagar"])
+        dlg.set_buttons([_("Cancelar"), _("Apagar")])
         dlg.set_cancel_button(0)
         dlg.set_default_button(0)
         dlg.set_modal(True)
@@ -1128,10 +1200,13 @@ class CH341Window(Gtk.ApplicationWindow):
                 detected_chip, elapsed = res
                 self._last_detected_chip = detected_chip
                 self._update_vcc_warning()
-                self._log(f"Chip apagado com sucesso em {elapsed:.2f} s.")
-                self._show_info("Apagar", f"Chip apagado com sucesso em {elapsed:.2f} s.")
+                msg = _("Chip apagado com sucesso em {elapsed:.2f} s.").format(
+                    elapsed=elapsed
+                )
+                self._log(msg)
+                self._show_info(_("Apagar"), msg)
 
-            self._run_op("Apagar", work, done)
+            self._run_op(_("Apagar"), work, done)
 
         dlg.choose(self, None, on_choice)
 
@@ -1141,41 +1216,59 @@ class CH341Window(Gtk.ApplicationWindow):
         buf = self.hex_model.buffer
         if not buf:
             self._show_error(
-                "Buffer vazio",
-                "Carregue um arquivo ou leia um chip antes de gravar.",
+                _("Buffer vazio"),
+                _("Carregue um arquivo ou leia um chip antes de gravar."),
             )
             return
         try:
             kind, chip, _speed, _addr, _le, erase_first = self._collect_params()
         except (ValueError, MemoryError_) as err:
-            self._show_error("Parâmetros inválidos", str(err))
+            self._show_error(_("Parâmetros inválidos"), str(err))
             return
 
         if chip is not None and len(buf) != chip.size:
             self._show_error(
-                "Tamanho incompatível",
-                f"O buffer tem {len(buf)} bytes ({_fmt_size(len(buf))}), mas o chip "
-                f"selecionado ({chip.name}) tem {chip.size} bytes ({_fmt_size(chip.size)}).",
+                _("Tamanho incompatível"),
+                _(
+                    "O buffer tem {buf_len} bytes ({buf_fmt}), mas o chip "
+                    "selecionado ({chip_name}) tem {chip_len} bytes ({chip_fmt})."
+                ).format(
+                    buf_len=len(buf),
+                    buf_fmt=_fmt_size(len(buf)),
+                    chip_name=chip.name,
+                    chip_len=chip.size,
+                    chip_fmt=_fmt_size(chip.size),
+                ),
             )
             return
 
         crc = zlib.crc32(buf) & 0xFFFFFFFF
-        chip_desc = chip.label() if chip is not None else AUTO_LABEL
+        chip_desc = chip.label() if chip is not None else auto_label()
         extra_note = ""
         if kind == "spi" and erase_first:
-            extra_note = "\nModo: apagar o chip inteiro antes de gravar."
+            extra_note = "\n" + _("Modo: apagar o chip inteiro antes de gravar.")
         if chip is not None and chip.vcc == "1.8":
-            extra_note += "\nATENÇÃO: chip 1.8V — confirme o uso do adaptador 1.8V!"
+            extra_note += "\n" + _(
+                "ATENÇÃO: chip 1.8V — confirme o uso do adaptador 1.8V!"
+            )
 
         dlg = Gtk.AlertDialog()
-        dlg.set_message("Confirmar gravação no chip?")
+        dlg.set_message(_("Confirmar gravação no chip?"))
         dlg.set_detail(
-            f"Chip: {chip_desc}\n"
-            f"Buffer: {_fmt_size(len(buf))} ({len(buf)} bytes) — CRC32 {crc:08X}"
-            f"{extra_note}\n\n"
-            "Após a gravação o conteúdo será verificado automaticamente."
+            _(
+                "Chip: {chip}\n"
+                "Buffer: {size_fmt} ({size_bytes} bytes) — CRC32 {crc:08X}"
+                "{extra}\n\n"
+                "Após a gravação o conteúdo será verificado automaticamente."
+            ).format(
+                chip=chip_desc,
+                size_fmt=_fmt_size(len(buf)),
+                size_bytes=len(buf),
+                crc=crc,
+                extra=extra_note,
+            )
         )
-        dlg.set_buttons(["Cancelar", "Gravar"])
+        dlg.set_buttons([_("Cancelar"), _("Gravar")])
         dlg.set_cancel_button(0)
         dlg.set_default_button(0)
         dlg.set_modal(True)
@@ -1196,7 +1289,9 @@ class CH341Window(Gtk.ApplicationWindow):
                 mem.write(payload, prog, erase_first=do_erase_first)
                 t_write = time.monotonic() - t0
                 self._log_async(
-                    f"Gravação finalizada em {t_write:.2f} s. Iniciando verificação..."
+                    _(
+                        "Gravação finalizada em {elapsed:.2f} s. Iniciando verificação..."
+                    ).format(elapsed=t_write)
                 )
                 diffs = mem.verify(payload, prog)
                 t_total = time.monotonic() - t0
@@ -1207,21 +1302,21 @@ class CH341Window(Gtk.ApplicationWindow):
                 self._last_detected_chip = detected_chip
                 self._update_vcc_warning()
                 if not diffs:
-                    msg = (
-                        f"Gravação ({t_write:.2f} s) e verificação concluídas com sucesso "
-                        f"(total {t_total:.2f} s). Nenhuma diferença encontrada."
-                    )
+                    msg = _(
+                        "Gravação ({t_write:.2f} s) e verificação concluídas com sucesso "
+                        "(total {t_total:.2f} s). Nenhuma diferença encontrada."
+                    ).format(t_write=t_write, t_total=t_total)
                     self._log(msg)
-                    self._show_info("Gravação concluída", msg)
+                    self._show_info(_("Gravação concluída"), msg)
                 else:
                     offs = ", ".join(f"0x{a:08X}" for a in diffs)
-                    msg = (
-                        f"Verificação FALHOU após gravação! "
-                        f"Primeiros offsets diferentes ({len(diffs)}): {offs}"
-                    )
-                    self._show_error("Falha na verificação", msg)
+                    msg = _(
+                        "Verificação FALHOU após gravação! "
+                        "Primeiros offsets diferentes ({n}): {offs}"
+                    ).format(n=len(diffs), offs=offs)
+                    self._show_error(_("Falha na verificação"), msg)
 
-            self._run_op("Gravar e verificar", work, done)
+            self._run_op(_("Gravar e verificar"), work, done)
 
         dlg.choose(self, None, on_choice)
 
@@ -1231,8 +1326,8 @@ class CH341Window(Gtk.ApplicationWindow):
         buf = self.hex_model.buffer
         if not buf:
             self._show_error(
-                "Buffer vazio",
-                "Carregue um arquivo ou leia um chip antes de verificar.",
+                _("Buffer vazio"),
+                _("Carregue um arquivo ou leia um chip antes de verificar."),
             )
             return
 
@@ -1249,18 +1344,20 @@ class CH341Window(Gtk.ApplicationWindow):
             self._last_detected_chip = detected_chip
             self._update_vcc_warning()
             if not diffs:
-                msg = f"Verificação OK ({elapsed:.2f} s): conteúdo idêntico ao buffer."
+                msg = _(
+                    "Verificação OK ({elapsed:.2f} s): conteúdo idêntico ao buffer."
+                ).format(elapsed=elapsed)
                 self._log(msg)
-                self._show_info("Verificação OK", msg)
+                self._show_info(_("Verificação OK"), msg)
             else:
                 offs = ", ".join(f"0x{a:08X}" for a in diffs)
-                msg = (
-                    f"Conteúdo diferente do buffer ({elapsed:.2f} s). "
-                    f"Primeiros offsets diferentes ({len(diffs)}): {offs}"
-                )
-                self._show_error("Diferenças encontradas", msg)
+                msg = _(
+                    "Conteúdo diferente do buffer ({elapsed:.2f} s). "
+                    "Primeiros offsets diferentes ({n}): {offs}"
+                ).format(elapsed=elapsed, n=len(diffs), offs=offs)
+                self._show_error(_("Diferenças encontradas"), msg)
 
-        self._run_op("Verificar", work, done)
+        self._run_op(_("Verificar"), work, done)
 
     def _on_blank_check(self, _btn) -> None:
         def work(mem, prog, _erase_first):
@@ -1274,25 +1371,29 @@ class CH341Window(Gtk.ApplicationWindow):
             self._last_detected_chip = detected_chip
             self._update_vcc_warning()
             if is_blank:
-                msg = f"Chip vazio (todos os bytes são 0xFF) — checado em {elapsed:.2f} s."
+                msg = _(
+                    "Chip vazio (todos os bytes são 0xFF) — checado em {elapsed:.2f} s."
+                ).format(elapsed=elapsed)
                 self._log(msg)
-                self._show_info("Checar vazio", msg)
+                self._show_info(_("Checar vazio"), msg)
             else:
-                msg = f"Chip NÃO está vazio (há bytes diferentes de 0xFF) — {elapsed:.2f} s."
+                msg = _(
+                    "Chip NÃO está vazio (há bytes diferentes de 0xFF) — {elapsed:.2f} s."
+                ).format(elapsed=elapsed)
                 self._log(msg)
-                self._show_info("Checar vazio", msg)
+                self._show_info(_("Checar vazio"), msg)
 
-        self._run_op("Checar vazio", work, done)
+        self._run_op(_("Checar vazio"), work, done)
 
     # ---------------------------------------------------- Abrir / Salvar
     def _build_file_filters(self) -> tuple[Gio.ListStore, Gtk.FileFilter]:
         store = Gio.ListStore.new(Gtk.FileFilter)
         f_bin = Gtk.FileFilter()
-        f_bin.set_name("Imagens binárias (*.bin, *.rom, *.eep, *.img)")
+        f_bin.set_name(_("Imagens binárias (*.bin, *.rom, *.eep, *.img)"))
         for pattern in ("*.bin", "*.rom", "*.eep", "*.img", "*.fw"):
             f_bin.add_pattern(pattern)
         f_all = Gtk.FileFilter()
-        f_all.set_name("Todos os arquivos")
+        f_all.set_name(_("Todos os arquivos"))
         f_all.add_pattern("*")
         store.append(f_bin)
         store.append(f_all)
@@ -1302,7 +1403,7 @@ class CH341Window(Gtk.ApplicationWindow):
         if self._busy:
             return
         dlg = Gtk.FileDialog()
-        dlg.set_title("Abrir arquivo")
+        dlg.set_title(_("Abrir arquivo"))
         filters, default_filter = self._build_file_filters()
         dlg.set_filters(filters)
         dlg.set_default_filter(default_filter)
@@ -1313,22 +1414,30 @@ class CH341Window(Gtk.ApplicationWindow):
             except GLib.Error as err:
                 if err.matches(Gtk.dialog_error_quark(), Gtk.DialogError.DISMISSED):
                     return
-                self._show_error("Erro ao abrir arquivo", str(err))
+                self._show_error(_("Erro ao abrir arquivo"), str(err))
                 return
             path_str = gfile.get_path()
             if not path_str:
-                self._show_error("Erro ao abrir arquivo", "Caminho de arquivo inválido.")
+                self._show_error(
+                    _("Erro ao abrir arquivo"), _("Caminho de arquivo inválido.")
+                )
                 return
             try:
                 data = Path(path_str).read_bytes()
             except OSError as err:
-                self._show_error("Erro ao ler arquivo", str(err))
+                self._show_error(_("Erro ao ler arquivo"), str(err))
                 return
             self._set_buffer(data, Path(path_str).name, modified=False)
             crc = zlib.crc32(data) & 0xFFFFFFFF
             self._log(
-                f"Arquivo carregado: {path_str} — {_fmt_size(len(data))} "
-                f"({len(data)} B) — CRC32 {crc:08X}."
+                _(
+                    "Arquivo carregado: {path} — {size_fmt} ({size_bytes} B) — CRC32 {crc:08X}."
+                ).format(
+                    path=path_str,
+                    size_fmt=_fmt_size(len(data)),
+                    size_bytes=len(data),
+                    crc=crc,
+                )
             )
 
         dlg.open(self, None, on_opened)
@@ -1338,11 +1447,11 @@ class CH341Window(Gtk.ApplicationWindow):
             return
         buf = self.hex_model.buffer
         if not buf:
-            self._show_info("Buffer vazio", "Não há dados para salvar.")
+            self._show_info(_("Buffer vazio"), _("Não há dados para salvar."))
             return
 
         dlg = Gtk.FileDialog()
-        dlg.set_title("Salvar arquivo")
+        dlg.set_title(_("Salvar arquivo"))
         filters, default_filter = self._build_file_filters()
         dlg.set_filters(filters)
         dlg.set_default_filter(default_filter)
@@ -1364,23 +1473,28 @@ class CH341Window(Gtk.ApplicationWindow):
             except GLib.Error as err:
                 if err.matches(Gtk.dialog_error_quark(), Gtk.DialogError.DISMISSED):
                     return
-                self._show_error("Erro ao salvar arquivo", str(err))
+                self._show_error(_("Erro ao salvar arquivo"), str(err))
                 return
             path_str = gfile.get_path()
             if not path_str:
-                self._show_error("Erro ao salvar arquivo", "Caminho de arquivo inválido.")
+                self._show_error(
+                    _("Erro ao salvar arquivo"), _("Caminho de arquivo inválido.")
+                )
                 return
             try:
                 Path(path_str).write_bytes(bytes(self.hex_model.buffer))
             except OSError as err:
-                self._show_error("Erro ao gravar arquivo", str(err))
+                self._show_error(_("Erro ao gravar arquivo"), str(err))
                 return
             self._current_file = Path(path_str).name
             self._modified = False
             self._update_title_and_summary()
             self._log(
-                f"Arquivo salvo: {path_str} — {_fmt_size(len(self.hex_model.buffer))} "
-                f"({len(self.hex_model.buffer)} B)."
+                _("Arquivo salvo: {path} — {size_fmt} ({size_bytes} B).").format(
+                    path=path_str,
+                    size_fmt=_fmt_size(len(self.hex_model.buffer)),
+                    size_bytes=len(self.hex_model.buffer),
+                )
             )
 
         dlg.save(self, None, on_saved)
@@ -1394,6 +1508,7 @@ class CH341App(Gtk.Application):
         GLib.set_application_name(APP_NAME)
 
     def do_startup(self) -> None:
+        set_language(load_config().get("lang", "auto"))
         Gtk.Application.do_startup(self)
         # Ícone da janela: ch341prog/data/ch341prog.png (procurado sem tema)
         display = Gdk.Display.get_default()

@@ -8,6 +8,9 @@ import random
 import sys
 import unittest
 
+# os testes conferem mensagens em português, qualquer que seja o idioma do sistema
+os.environ["CH341PROG_LANG"] = "pt"
+
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, os.path.dirname(__file__))
 

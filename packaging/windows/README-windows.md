@@ -85,7 +85,7 @@ Antes de compilar, garanta que os binários x64 abaixo existam em `packaging/win
      ```powershell
      "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" packaging\windows\installer.iss
      ```
-   - O instalador será gerado em `dist\ch341prog-0.2.0-setup-x64.exe` (você pode sobrescrever a versão com `/DAppVersion=X.Y.Z`).
+   - O instalador será gerado em `dist\ch341prog-0.3.0-setup-x64.exe` (você pode sobrescrever a versão com `/DAppVersion=X.Y.Z`).
 
 ### Opção B — Build automático no GitHub Actions
 

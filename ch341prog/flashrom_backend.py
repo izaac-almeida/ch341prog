@@ -18,14 +18,17 @@ from pathlib import Path
 
 from .chipdb import Chip
 from .paths import IS_WINDOWS, find_bundled
+from .i18n import _
 from .memories import Memory, MemoryError_, _noprog
 
 PROGRESS_RE = re.compile(rb"\[(READ|WRITE|ERASE|VERIFY):\s*(\d+)%\]")
 FOUND_RE = re.compile(r'Found (.+?) flash chip "(.+?)" \((\d+) kB, ([^)]+)\)')
 MULTI_RE = re.compile(r"Multiple flash chip definitions match the detected chip\(s\): (.+)")
 VERIFY_FAIL_RE = re.compile(r"FAILED at 0x([0-9a-fA-F]+)!")
-PHASES = {b"READ": "lendo (flashrom)", b"WRITE": "gravando (flashrom)",
-          b"ERASE": "apagando (flashrom)", b"VERIFY": "verificando (flashrom)"}
+def _phase(tag):
+    """Nome da fase do progresso do flashrom, no idioma atual."""
+    return {b"READ": _("lendo (flashrom)"), b"WRITE": _("gravando (flashrom)"),
+            b"ERASE": _("apagando (flashrom)"), b"VERIFY": _("verificando (flashrom)")}[tag]
 
 
 def flashrom_path():
@@ -45,10 +48,10 @@ class FlashromSpi(Memory):
     def __init__(self, chip=None, chipdb=None, programmer="ch341a_spi", binary=None):
         self.binary = binary or flashrom_path()
         if not self.binary:
-            raise MemoryError_("flashrom não está instalado (pacote 'flashrom')")
+            raise MemoryError_(_("flashrom não está instalado (pacote 'flashrom')"))
         if chip is not None and chip.extra.get("src") != "flashrom":
-            raise MemoryError_(f"{chip.name} vem do banco do NeoProgrammer e o flashrom não o conhece; "
-                               "use o motor ch341prog ou deixe em Auto")
+            raise MemoryError_(_("{name} vem do banco do NeoProgrammer e o flashrom não o conhece; "
+                                 "use o motor ch341prog ou deixe em Auto").format(name=chip.name))
         self.chip = chip
         self.db = chipdb
         self.programmer = programmer
@@ -85,12 +88,12 @@ class FlashromSpi(Memory):
                     if cur != last:
                         last = cur
                         total = self.size or 100
-                        progress(PHASES[cur[0]], total * cur[1] // 100, total)
+                        progress(_phase(cur[0]), total * cur[1] // 100, total)
                 carry = window[-24:]
         rc = proc.wait()
         text = out.replace(b"\b", b"").decode("utf-8", "replace")
         if check and rc != 0:
-            raise MemoryError_("flashrom falhou: " + self._tail(text))
+            raise MemoryError_(_("flashrom falhou:") + " " + self._tail(text))
         return rc, text
 
     @staticmethod
@@ -109,14 +112,15 @@ class FlashromSpi(Memory):
             names = re.findall(r'"([^"]+)"', multi.group(1))
             self._chipname = names[0]
             rc, text = self._run(["--flash-size"], check=False)
-            extra = f"\n  mesmo ID no flashrom: {', '.join(names[1:])} (usando {names[0]}; escolha outro na lista se precisar)"
+            extra = "\n  " + _("mesmo ID no flashrom: {others} (usando {used}; escolha outro na lista se precisar)").format(
+                others=", ".join(names[1:]), used=names[0])
         else:
             extra = ""
         if rc != 0:
-            raise MemoryError_("flashrom não identificou o chip: " + self._tail(text))
+            raise MemoryError_(_("flashrom não identificou o chip:") + " " + self._tail(text))
         m = FOUND_RE.search(text)
         if not m:
-            raise MemoryError_("saída inesperada do flashrom: " + self._tail(text))
+            raise MemoryError_(_("saída inesperada do flashrom:") + " " + self._tail(text))
         vendor, name, kb, bus = m.group(1), m.group(2), int(m.group(3)), m.group(4)
         sizes = [int(l) for l in text.splitlines() if l.strip().isdigit()]
         self.size = sizes[-1] if sizes else kb * 1024
@@ -149,7 +153,7 @@ class FlashromSpi(Memory):
             self._run(["-r", str(f), "--progress"], progress)
             data = f.read_bytes()
         if len(data) != self.size:
-            raise MemoryError_(f"flashrom leu {len(data)} bytes, esperado {self.size}")
+            raise MemoryError_(_("flashrom leu {n} bytes, esperado {size}").format(n=len(data), size=self.size))
         return data
 
     def write(self, data, progress=_noprog, erase_first=False, current=None):
@@ -180,4 +184,4 @@ class FlashromSpi(Memory):
         m = VERIFY_FAIL_RE.search(text)
         if m:
             return [int(m.group(1), 16)]
-        raise MemoryError_("flashrom falhou ao verificar: " + self._tail(text))
+        raise MemoryError_(_("flashrom falhou ao verificar:") + " " + self._tail(text))

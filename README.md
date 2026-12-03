@@ -1,5 +1,7 @@
 # CH341 PROGRAMMER
 
+**Português** · [English](README.en.md)
+
 Programador de memórias para o **CH341A** (USB `1a86:5512`), de código aberto, para
 **Windows e Linux**. Tem interface gráfica (GTK4) e linha de comando no estilo do
 flashrom. Lê, grava, apaga e verifica SPI NOR (25xx), SPI EEPROM (25xxx), I2C (24Cxx)
@@ -45,6 +47,8 @@ Outras melhorias:
   respostas presas, sem precisar desconectar.
 - **Proteção de escrita:** limpa os bits BP do status register automaticamente.
   Chips acima de 16 MiB usam endereço de 4 bytes.
+- **Português e inglês:** seletor de idioma na interface (Sistema / Português / English) e
+  `--lang pt|en` na linha de comando. Por padrão, segue o idioma do sistema.
 - **Editor hexadecimal**, busca de chip por nome, fabricante ou ID, e tema claro/escuro.
 
 Validado em hardware real, no Linux e no Windows: W25Q128 e MX25L3205. Em todos os casos,
@@ -137,6 +141,7 @@ Na linha de comando:
 ./ch341prog.sh -t mw -c "93C66 x16" -r x.bin   # --mw-le para palavras little-endian
 ./ch341prog.sh -L -t spi | grep W25Q    # lista chips do banco
 ./ch341prog.sh --engine flashrom -r dump.bin   # usa o flashrom instalado
+./ch341prog.sh --lang en -r backup.bin  # mensagens em inglês
 ```
 
 No Windows, troque `./ch341prog.sh` por `ch341prog.exe`.
@@ -185,6 +190,7 @@ ch341prog/chipdb.py    banco: data/flashrom_spi.json + data/neo_import.xml + gen
 ch341prog/cli.py       linha de comando
 ch341prog/flashrom_backend.py  motor flashrom (subprocess)
 ch341prog/gui.py       interface GTK4
+ch341prog/i18n.py      tradução: _("frase em pt") + data/en_core.json e data/en_gui.json
 tools/gen_flashrom_db.py  regera o JSON a partir do fonte do flashrom
 tests/                 emulador do CH341A no nível de pacote + testes
 packaging/windows/     build Windows (PyInstaller + MSYS2, Inno Setup, GitHub Actions)

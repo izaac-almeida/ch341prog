@@ -6,6 +6,8 @@ import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from .i18n import _
+
 DATA = Path(__file__).parent / "data"
 
 KINDS = {
@@ -193,8 +195,8 @@ class ChipDB:
         if len(hits) == 1:
             return hits[0]
         if not hits:
-            raise KeyError(f"chip '{name}' não encontrado (use -L para listar)")
-        raise KeyError(f"'{name}' é ambíguo: " + ", ".join(c.name for c in hits[:12]))
+            raise KeyError(_("chip '{name}' não encontrado (use -L para listar)").format(name=name))
+        raise KeyError(_("'{name}' é ambíguo:").format(name=name) + " " + ", ".join(c.name for c in hits[:12]))
 
     def search(self, text, kind=None):
         t = text.upper()
